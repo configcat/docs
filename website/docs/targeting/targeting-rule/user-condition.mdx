@@ -170,42 +170,31 @@ const userObject = {
 const value = await configCatClient.getValueAsync("enableBlackFridayDeals", false, userObject);
 ```
 
-### Confidential CONTAINS and NOT CONTAINS workaround
+### Enable a feature for users from specific companies
 
 #### Context
+
 We use ConfigCat in our Angular frontend application to control the availability of a feature.
 
 #### Goal
-We want to enable this feature for users from certain companies. To do the job, we would need to use the **CONTAINS** or **NOT CONTAINS** comparators.
 
-However, there is no confidential version of these comparators and we are well aware that, for privacy reasons, it's not a good idea to use cleartext comparators for applications running in the browser.
-
-How can we solve this?
+We want to enable the feature for users from specific companies based on their email domain.
 
 #### Solution
-Let's work around the problem by extracting the domain part of the email and passing it as a custom attribute named **Domain** to the ConfigCat SDK.
 
-This way we can define the desired Targeting Rule using confidential comparators only.
+Let's use the **ENDS WITH ANY OF (hashed)** comparator to check whether the user's email ends with `@whisker.cc` or `@example.com`.
 
 On the Dashboard:
-<img alt="Confidential CONTAINS example" src="/docs/assets/targeting/targeting-rule/user-condition/confidential-contains-example_192dpi.png" width="1084" height="433" decoding="async" loading="lazy" />
+
+<img alt="Ends with any of example" src="/docs/assets/targeting/targeting-rule/user-condition/ends-with-any-of-example_192dpi.png" width="1270" height="429" decoding="async" loading="lazy" />
 
 In the code:
 
 ```js
-const userDomain = userEmail.split('@').pop();
-
 const userObject = {
   identifier: userId,
   email: userEmail,
-  custom: {
-    Domain: userDomain
-  },
 };
 
 const value = await configCatClient.getValueAsync(key, defaultValue, userObject);
 ```
-
-:::info
-Since the introduction of [Config V2](../../../advanced/config-v2), this workaround is no longer needed: in a V2 config, you can simply use the hashed version of the **ENDS WITH ANY OF** comparator.
-:::
