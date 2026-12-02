@@ -55,6 +55,10 @@ export default App;
 Components that use `useFeatureFlag` or `useConfigCatClient`, or that are wrapped with `withConfigCatClient`, must be rendered within a `ConfigCatProvider`; otherwise an error is thrown. If you use multiple providers, see [this section](#using-multiple-providers).
 :::
 
+:::info
+In development mode, React Strict Mode re-renders components an extra time. As a result, the `ConfigCatProvider` tries to create the ConfigCat client twice. The SDK then logs a console warning and returns the existing client instead of creating a new one. This warning is safe to ignore and doesn't appear in production builds.
+:::
+
 ### 3. Get your setting value
 
 The React hooks (`useFeatureFlag`) way:
