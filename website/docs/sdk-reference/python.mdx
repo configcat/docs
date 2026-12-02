@@ -735,7 +735,7 @@ The Python SDK supports *shared caching*. You can read more about this feature a
 ### Example Redis Cache Implementation
 
 :::warning
-By default, the Redis client returns responses as `bytes`. However, the ConfigCat Python SDK expects the cache's `get` method to return a `str`. Pass `decode_responses=True` when you create the Redis client so the client decodes responses to strings automatically.
+By default, the Redis client returns responses as `bytes`. However, the ConfigCat Python SDK expects the cache's `get` method to return a `str`. Pass `decode_responses=True` when you create the Redis client so that it decodes responses to strings automatically.
 :::
 
 ```python
