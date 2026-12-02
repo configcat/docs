@@ -609,27 +609,16 @@ The Python SDK supports *shared caching*. You can read more about this feature a
 
 ### Example Redis Cache Implementation
 
+:::warning
+By default, the Redis client returns responses as `bytes`. However, the ConfigCat Python SDK expects the cache's `get` method to return a `str`. Pass `decode_responses=True` when you create the Redis client so the client decodes responses to strings automatically.
+:::
+
 ```python
-"""
-You should install the ConfigCat-Client, redis and python-dotenv packages before using this sample project
-pip install configcat-client redis python-dotenv
-
-The Redis connection settings are read from environment variables. Create a .env file next to this
-script with at least:
-REDIS_PASSWORD=<your-redis-password>
-
-Optional variables: REDIS_HOST(localhost), REDIS_PORT(6379), REDIS_USERNAME(default)
-"""
-
-import os
-from dotenv import load_dotenv
 import redis
 import configcatclient
 from configcatclient import ConfigCatOptions
 from configcatclient.interfaces import ConfigCache
 from configcatclient.user import User
-
-load_dotenv()
 
 class RedisConfigCatCache(ConfigCache):
     def __init__(self, host: str, port: int, username: str, password: str, ssl: bool = False):
@@ -653,15 +642,15 @@ class RedisConfigCatCache(ConfigCache):
 
 if __name__ == '__main__':
     redis_cache = RedisConfigCatCache(
-        host=os.environ.get('REDIS_HOST', 'localhost'),
-        port=int(os.environ.get('REDIS_PORT', '6379')),
-        username=os.environ.get('REDIS_USERNAME', 'default'),
-        password=os.environ.get('REDIS_PASSWORD'),
+        host='localhost',
+        port=6379,
+        username='user',
+        password='password',
     )
-    # Initialize the ConfigCatClient with an SDK Key.
+    # Obtain a ConfigCat client instance with your SDK Key.
     configcat_client = configcatclient.get('configcat-sdk-1/12345678910', ConfigCatOptions(config_cache=redis_cache))
 
-    # Create a user object to identify your user (optional).
+    # Create a User Object to identify your user (optional).
     user_object = User('Some UserID', email='configcat@example.com', custom={'version': '1.0.0'})
 
     feature_flag_value = configcat_client.get_value(
@@ -670,13 +659,9 @@ if __name__ == '__main__':
 
     configcat_client.close()
 
-    # Close the connection to the Redis cache
+    # Close the connection to the Redis cache.
     redis_cache.close()
 ```
-
-:::info
-By default, the Redis client returns responses as `bytes`. However, The ConfigCat Python SDK expects the cache's `get` method to return a `str`, so pass `decode_responses=True` when you create the Redis client, as shown in the example above. This makes the client decode responses to strings automatically.
-:::
 
 ## Using ConfigCat behind a proxy
 
