@@ -607,7 +607,7 @@ client = configcatclient.get('#YOUR-SDK-KEY#',
 The Python SDK supports *shared caching*. You can read more about this feature and the required minimum SDK versions [here](../advanced/caching.mdx#shared-cache).
 :::
 
-### Example Redis Cache Implementation
+### Example Redis cache implementation
 
 :::warning
 By default, the Redis client returns responses as `bytes`. However, the ConfigCat Python SDK expects the cache's `get` method to return a `str`. Pass `decode_responses=True` when you create the Redis client so that it decodes responses to strings automatically.
@@ -615,10 +615,7 @@ By default, the Redis client returns responses as `bytes`. However, the ConfigCa
 
 ```python
 import redis
-import configcatclient
-from configcatclient import ConfigCatOptions
 from configcatclient.interfaces import ConfigCache
-from configcatclient.user import User
 
 class RedisConfigCatCache(ConfigCache):
     def __init__(self, host: str, port: int, username: str, password: str, ssl: bool = False):
@@ -639,28 +636,25 @@ class RedisConfigCatCache(ConfigCache):
 
     def close(self):
         self._redis.close()
+```
 
-if __name__ == '__main__':
-    redis_cache = RedisConfigCatCache(
-        host='localhost',
-        port=6379,
-        username='user',
-        password='password',
-    )
-    # Obtain a ConfigCat client instance with your SDK Key.
-    configcat_client = configcatclient.get('configcat-sdk-1/12345678910', ConfigCatOptions(config_cache=redis_cache))
+Then use the Redis cache implementation:
 
-    # Create a User Object to identify your user (optional).
-    user_object = User('Some UserID', email='configcat@example.com', custom={'version': '1.0.0'})
+```python
+import configcatclient
+from configcatclient import ConfigCatOptions
 
-    feature_flag_value = configcat_client.get_value(
-        'isPOCFeatureEnabled', False, user_object)
-    print("'isPOCFeatureEnabled' value from ConfigCat: " + str(feature_flag_value))
+redis_cache = RedisConfigCatCache(
+    host='localhost',
+    port=6379,
+    username='user',
+    password='password',
+)
 
-    configcat_client.close()
+configcat_client = configcatclient.get('#YOUR-SDK-KEY#', ConfigCatOptions(config_cache=redis_cache))
 
-    # Close the connection to the Redis cache.
-    redis_cache.close()
+# Close the connection to the Redis cache when needed.
+redis_cache.close()
 ```
 
 ## Using ConfigCat behind a proxy
