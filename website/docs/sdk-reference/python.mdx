@@ -778,7 +778,9 @@ redis_cache = RedisConfigCatCache(
 
 configcat_client = configcatclient.get('#YOUR-SDK-KEY#', ConfigCatOptions(config_cache=redis_cache))
 
-# Close the connection to the Redis cache when needed.
+# Clean up and close the connection to the Redis cache once the ConfigCat client is no longer needed
+configcat_client.close()
+redis_cache.close()
 redis_cache.close()
 ```
 
