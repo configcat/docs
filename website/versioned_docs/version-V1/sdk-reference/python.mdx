@@ -607,6 +607,57 @@ client = configcatclient.get('#YOUR-SDK-KEY#',
 The Python SDK supports *shared caching*. You can read more about this feature and the required minimum SDK versions [here](../advanced/caching.mdx#shared-cache).
 :::
 
+### Example Redis cache implementation
+
+:::warning
+By default, the Redis client returns responses as `bytes`. However, the ConfigCat Python SDK expects the cache's `get` method to return a `str`. Pass `decode_responses=True` when you create the Redis client so that it decodes responses to strings automatically.
+:::
+
+```python
+import redis
+from configcatclient.interfaces import ConfigCache
+
+class RedisConfigCatCache(ConfigCache):
+    def __init__(self, host: str, port: int, username: str, password: str, ssl: bool = False):
+        self._redis = redis.Redis(
+            host=host,
+            port=port,
+            username=username,
+            password=password,
+            ssl=ssl,
+            decode_responses=True,
+        )
+
+    def get(self, key):
+        return self._redis.get(key)
+
+    def set(self, key, value):
+        self._redis.set(key, value)
+
+    def close(self):
+        self._redis.close()
+```
+
+Then use the Redis cache implementation:
+
+```python
+import configcatclient
+from configcatclient import ConfigCatOptions
+
+redis_cache = RedisConfigCatCache(
+    host='localhost',
+    port=6379,
+    username='user',
+    password='password',
+)
+
+configcat_client = configcatclient.get('#YOUR-SDK-KEY#', ConfigCatOptions(config_cache=redis_cache))
+
+# Clean up and close the connection to the Redis cache once the ConfigCat client is no longer needed
+configcat_client.close()
+redis_cache.close()
+```
+
 ## Using ConfigCat behind a proxy
 
 Provide your own network credentials (username/password), and proxy server settings (proxy server/port) by passing the proxy details to the creator method.
