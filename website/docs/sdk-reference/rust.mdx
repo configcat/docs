@@ -28,7 +28,7 @@ Or add the following to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-configcat = "0.1"
+configcat = "0.2"
 ```
 
 ### 2. Import the `configcat` module to your application
@@ -209,7 +209,7 @@ let user = User::new("john@example.com");
 | `custom(&str, Into<UserValue>)` | Optional custom attribute of a user for advanced Targeting Rule definitions. E.g. User role, Subscription type. |
 
 ```rust
-let user = new User("#UNIQUE-USER-IDENTIFIER#")
+let user = User::new("#UNIQUE-USER-IDENTIFIER#")
     .email("john@example.com")
     .country("United Kingdom")
     .custom("SubscriptionType", "Pro")
@@ -219,7 +219,7 @@ let user = new User("#UNIQUE-USER-IDENTIFIER#")
 The `custom()` method allows attribute values other than `String`:
 
 ```rust
-let user = new User("#UNIQUE-USER-IDENTIFIER#")
+let user = User::new("#UNIQUE-USER-IDENTIFIER#")
     .custom("Rating", 4.5)
     .custom("RegisteredAt", DateTime::from_str("2023-06-14T15:27:15.8440000Z").unwrap())
     .custom("Roles", ["Role1", "Role2"]);
@@ -614,11 +614,11 @@ Evaluates and returns the values of all feature flags and settings. Passing a [U
 
 ```rust
 let client = Client::new("#YOUR-SDK-KEY#").unwrap();
-let values = await client.get_all_values(None).await;
+let values = client.get_all_values(None).await;
 
 // invoke with User Object
 let user = User::new("#UNIQUE-USER-IDENTIFIER#");
-let values_with_user = await client.get_all_values(Some(user)).await;
+let values_with_user = client.get_all_values(Some(user)).await;
 ```
 
 ## `get_all_value_details()`
@@ -627,11 +627,11 @@ Evaluates and returns the values along with evaluation details of all feature fl
 
 ```rust
 let client = Client::new("#YOUR-SDK-KEY#").unwrap();
-let details = await client.get_all_value_details(None).await;
+let details = client.get_all_value_details(None).await;
 
 // invoke with User Object
 let user = User::new("#UNIQUE-USER-IDENTIFIER#");
-let details_with_user = await client.get_all_value_details(Some(user)).await;
+let details_with_user = client.get_all_value_details(Some(user)).await;
 ```
 
 ## Cache
@@ -674,10 +674,10 @@ The SDK uses the [`reqwest`](https://docs.rs/reqwest) crate for HTTP communicati
 
 You can set the maximum wait time for a ConfigCat HTTP response.
 
-```csharp
+```rust
 let client = Client::builder("#YOUR-SDK-KEY#")
     // highlight-next-line
-    .http_timeout(Duration::from_secs(60));
+    .http_timeout(Duration::from_secs(60))
     .build()
     .unwrap();
 ```
