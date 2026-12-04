@@ -27,6 +27,8 @@ Options:
 
 Commands:
   setup                        Setup the CLI with Public Management API host and credentials
+  logout                       Clear active user credentials
+  me                           Print active user information
   ls                           List all Product, Config, and Environment IDs
   p, product                   Manage Products
   c, config                    Manage Configs
@@ -41,11 +43,11 @@ Commands:
   k, sdk-key                   List SDK Keys
   scan <directory>             Scan files for Feature Flag & Setting usages
   eval                         Evaluate feature flags. In case of a single feature flag, by default, the command
-                               writes only the evaluated value to the output. In case of multiple feature flags, the
-                               command writes a table if no other format is specified
+                               writes only the evaluated value to the output. In case of multiple feature flags,
+                               the command writes a table if no other format is specified
   config-json                  Config JSON-related utilities
-  w, workspace                 Manage the CLI workspace. When set, the CLI's interactive mode filters Product and
-                               Config selectors by the values set in the workspace
+  w, workspace                 Manage the CLI workspace. When set, the CLI's interactive mode filters Product
+                               and Config selectors by the values set in the workspace
 
 Use "configcat [command] -?" for more information about a command.
 ```
@@ -69,6 +71,7 @@ Install the CLI with <a target="_blank" href="https://brew.sh">Homebrew</a> from
 
 ```bash
 brew tap configcat/tap
+brew trust configcat/tap
 brew install configcat
 ```
 
@@ -81,6 +84,7 @@ Install the CLI with <a target="_blank" href="https://snapcraft.io">Snapcraft</a
 
 ```bash
 sudo snap install configcat
+sudo snap connect configcat:password-manager-service
 ```
 
 </details>
@@ -209,7 +213,15 @@ After a successful installation, the CLI must be set up with your <a target="_bl
 
 You can do this by using the `configcat setup` command.
 
-<img src="/docs/assets/cli/cli-setup.gif" alt="interactive" decoding="async" loading="lazy"/>
+<img src="/docs/assets/cli/cli-setup2.gif" alt="interactive" decoding="async" loading="lazy"/>
+
+#### Credential store
+
+The credentials passed to the CLI via the `setup` command are stored in a platform-specific secure storage:
+
+- **Windows**: DPAPI-encrypted file under `%LocalAppData%`
+- **macOS**: Keychain
+- **Linux**: Secret Service keyring via `libsecret`
 
 #### Environment variables
 
