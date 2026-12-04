@@ -8,7 +8,7 @@ import { Steps, Step, Title } from '@site/src/components/Steps';
 
 ## Connect ConfigCat to hundreds of other apps with Zapier
 
-<a href="https://zapier.com/apps/configcat/integrations" target="_blank">ConfigCat's Zap</a> lets you connect ConfigCat to 8,000+ other web services. Automated connections called Zaps, set up in minutes with no coding, can automate your day-to-day tasks and build workflows between apps that otherwise wouldn't be possible.
+<a href="https://zapier.com/apps/configcat/integrations" target="_blank">ConfigCat's Zap</a> lets you connect ConfigCat to 10,000+ other web services. Automated connections called Zaps, set up in minutes with no coding, can automate your day-to-day tasks and build workflows between apps that otherwise wouldn't be possible.
 
 Each Zap has one app as the **Trigger**, where your information comes from and which causes one or more **Actions** in other apps, where your data gets sent automatically.
 
@@ -25,16 +25,15 @@ Navigate to **App Connections** from the side menu.
 </Step>
 <Step>
 Click the **Add connection** button and search for **ConfigCat** in the **Add new connection** dialog.
+<img src="/docs/assets/zapier/zapier_connect-app_192dpi.png" alt="zapier_connect-app" width="1348" height="695" decoding="async" loading="lazy"/>
 </Step>
 <Step>
 Click the **Add connection** button to connect ConfigCat.
 </Step>
 <Step>
 Get your API credentials for <a href="https://app.configcat.com/my-account/public-api-credentials" target="_blank">ConfigCat Public Management API</a>.
-</Step>
-<Step>
 Use the generated **Basic auth user name** and **Basic auth password** to connect your ConfigCat account to Zapier.
-<img src="/docs/assets/zapier_auth.png" alt="zapier_auth" decoding="async" loading="lazy"/>
+<img src="/docs/assets/zapier/zapier_connect_192dpi.png" alt="zapier_connect" width="586" height="422" decoding="async" loading="lazy"/>
 </Step>
 </Steps>
 
@@ -45,17 +44,21 @@ Need inspiration? See everything that's possible with <a href="https://zapier.co
 ### Setup ConfigCat Trigger
 <Steps>
 <Step>
-Create a new Trigger.
+Create a new Zap.
 </Step>
 <Step>
-Select **ConfigCat** app, **Feature Flag & Setting value changed** as Trigger event and the connected account.
+Click the **Trigger step** and select the **ConfigCat** app.
+</Step>
+<Step>
+Once **ConfigCat** app is selected, set **Feature Flag & Setting value changed** as Trigger event and the connected account.
+<img src="/docs/assets/zapier/zapier_create_trigger_step1_192dpi.png" alt="zapier_trigger" width="794" height="610" decoding="async" loading="lazy"/>
 </Step>
 <Step>
 Select the Product for which you want to receive notifications about Feature Flag or Setting changes.
 </Step>
 <Step>
 For more specific notifications, select a Config and/or Environment.
-<img src="/docs/assets/zapier_customize.png" className="bordered-img" alt="zapier_customize" decoding="async" loading="lazy"/>
+<img src="/docs/assets/zapier/zapier_create_trigger_step2_192dpi.png" className="bordered-img" alt="zapier_customize" width="794" height="610" decoding="async" loading="lazy"/>
 </Step>
 </Steps>
 
@@ -71,11 +74,11 @@ ConfigCat provide the following fields to include in your flow:
 
 ### Configuration in Zapier
 
-<img src="/docs/assets/zapier_config.png" className="bordered-img" alt="zapier_config" decoding="async" loading="lazy"/>
+<img src="/docs/assets/zapier/zapier_create_text_message_192dpi.png" className="bordered-img" alt="zapier_create_text_message" width="766" height="121" decoding="async" loading="lazy"/>
 
 ### Result in Slack
 
-<img src="/docs/assets/zapier_slack.png" alt="zapier_slack" decoding="async" loading="lazy"/>
+<img src="/docs/assets/zapier/zapier_slack_notification_192dpi.png" alt="zapier_slack" width="332" height="47" decoding="async" loading="lazy"/>
 
 ## Need help?
 
