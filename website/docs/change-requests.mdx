@@ -80,8 +80,17 @@ The **Can bypass approval** permission is intended for emergency situations. By 
 For scheduled change requests, a member with **Can bypass approval** permission can choose to apply the change request on schedule without prior approval. However, they must opt in to this behavior per change request.
 :::
 
+## Proposing changes
 
-## Scheduled changes
+To propose changes, make your feature flag modifications on the ConfigCat Dashboard and click **Propose changes** instead of publishing them, which saves them as a change request that can be reviewed, approved, and applied later.
+
+<img src="/docs/assets/change-request/propose-changes-button_192dpi.png" alt="Propose changes button location" width="1366" height="768" decoding="async" loading="lazy"/>
+
+In the **Create change request** dialog, you can set a title and notes for the change request, and you can also configure whether to send a notification email about this change request to everyone with approval permission.
+
+<img src="/docs/assets/change-request/propose-change-request_192dpi.png" alt="Propose change request" width="1366" height="768" decoding="async" loading="lazy"/>
+
+## Scheduling changes
 
 A change request can be scheduled to apply the proposed changes automatically at a selected date and time. You can create a scheduled change request by clicking the down arrow next to the **Save & publish changes** or **Propose changes** button and selecting **Schedule changes**.
 
@@ -89,7 +98,7 @@ A change request can be scheduled to apply the proposed changes automatically at
 
 In the **Schedule change request** dialog, you can set when the proposed changes should be applied. A non-scheduled change request can also be converted into a scheduled one later, and a scheduled request can be unscheduled at any time, reverting it to a normal, non-scheduled change request.
 
-<img src="/docs/assets/change-request/schedule-change-request_192dpi.png" alt="Schedule changes button location" width="1366" height="768" decoding="async" loading="lazy"/>
+<img src="/docs/assets/change-request/schedule-change-request-2_192dpi.png" alt="Schedule change request" width="1366" height="768" decoding="async" loading="lazy"/>
 
 In approval-required environments, a scheduled change request is only applied if it is approved before the scheduled time. If approval is pending, or the change request is otherwise blocked, ConfigCat will not apply it at the planned time.
 
@@ -111,6 +120,12 @@ Only the owner can edit a change request. Other members can:
 ### Comments, notifications, and activity
 
 Change requests allow comments for team discussion. Email notifications are sent on important events, such as approvals, comments, and status changes. The activity log records everything that happens on the change request.
+
+#### Notifying approvers about a new change request
+
+When creating a change request, you can opt in to sending a notification email about it to everyone with approval permission. This lets approvers know right away that a change request is waiting for their review, which helps keep the approval flow moving without them having to check the dashboard manually.
+
+<img src="/docs/assets/change-request/send-notification_192dpi.png" alt="Send notification to approvers" width="1366" height="768" decoding="async" loading="lazy"/>
 
 ### Re-approval after edits
 
