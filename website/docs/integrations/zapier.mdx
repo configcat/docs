@@ -8,11 +8,11 @@ import { Steps, Step, Title } from '@site/src/components/Steps';
 
 ## Connect ConfigCat to hundreds of other apps with Zapier
 
-<a href="https://zapier.com/apps/configcat/integrations" target="_blank">ConfigCat's Zap</a> lets you connect ConfigCat to 8,000+ other web services. Automated connections called Zaps, set up in minutes with no coding, can automate your day-to-day tasks and build workflows between apps that otherwise wouldn't be possible.
+<a href="https://zapier.com/apps/configcat/integrations" target="_blank">ConfigCat's Zap</a> lets you connect ConfigCat to 10,000+ other web services. Automated connections called Zaps, set up in minutes with no coding, can automate your day-to-day tasks and build workflows between apps that otherwise wouldn't be possible.
 
 Each Zap has one app as the **Trigger**, where your information comes from and which causes one or more **Actions** in other apps, where your data gets sent automatically.
 
-<a href="https://zapier.com/apps/configcat/integrations" target="_blank">ConfigCat's Zap</a> can notify you about feature flag and setting changes, so you can easily set up workflows in Zapier (e.g. Send out a Slack message or e-mail when somebody updated a flag).
+<a href="https://zapier.com/apps/configcat/integrations" target="_blank">ConfigCat's Zap</a> can notify you about feature flag and setting changes, so you can easily set up workflows in Zapier (e.g., send out a Slack message or e-mail when somebody updated a flag).
 
 ## Setup
 ### Connect ConfigCat
@@ -21,20 +21,20 @@ Each Zap has one app as the **Trigger**, where your information comes from and w
 Log in to your <a href="https://zapier.com/sign-up" target="_blank">Zapier account</a> or create a new account.
 </Step>
 <Step>
-Navigate to **App Connections** from the side menu.
+Navigate to **App connections** from the side menu.
 </Step>
 <Step>
-Click the **Add connection** button and search for **ConfigCat** in the **Add new connection** dialog.
+Click the **Add connection** button.
+<img src="/docs/assets/zapier/zapier_connect_app_192dpi.png" alt="zapier_connect_app" width="1366" height="705" decoding="async" loading="lazy"/>
 </Step>
 <Step>
-Click the **Add connection** button to connect ConfigCat.
+Search for the **ConfigCat** app in the **Add new connection** dialog and select it from the results.
+<img src="/docs/assets/zapier/zapier_add_connection_search_192dpi.png" alt="zapier_add_connection_search" width="547" height="248" decoding="async" loading="lazy"/>
 </Step>
 <Step>
 Get your API credentials for <a href="https://app.configcat.com/my-account/public-api-credentials" target="_blank">ConfigCat Public Management API</a>.
-</Step>
-<Step>
 Use the generated **Basic auth user name** and **Basic auth password** to connect your ConfigCat account to Zapier.
-<img src="/docs/assets/zapier_auth.png" alt="zapier_auth" decoding="async" loading="lazy"/>
+<img src="/docs/assets/zapier/zapier_connect_cc_96dpi.png" alt="zapier_connect" width="555" height="421" decoding="async" loading="lazy"/>
 </Step>
 </Steps>
 
@@ -42,26 +42,30 @@ Use the generated **Basic auth user name** and **Basic auth password** to connec
 Once ConfigCat is connected, you can start creating an automation! Use a pre-made Zap or create your own with the Zap Editor. Creating a Zap requires no coding knowledge and you'll be walked step-by-step through the setup.
 Need inspiration? See everything that's possible with <a href="https://zapier.com/apps/configcat/integrations" target="_blank">ConfigCat and Zapier</a>.
 
-### Setup ConfigCat Trigger
+### Set up ConfigCat trigger
 <Steps>
 <Step>
-Create a new Trigger.
+Create a new Zap.
 </Step>
 <Step>
-Select **ConfigCat** app, **Feature Flag & Setting value changed** as Trigger event and the connected account.
+Click the **Trigger step** and select the **ConfigCat** app.
 </Step>
 <Step>
-Select the Product for which you want to receive notifications about Feature Flag or Setting changes.
+Once **ConfigCat** app is selected, set **Feature Flag & Setting value changed** as Trigger event and the connected account.
+<img src="/docs/assets/zapier/zapier_trigger_setup_192dpi.png" alt="zapier_trigger_setup" width="798" height="612" decoding="async" loading="lazy"/>
 </Step>
 <Step>
-For more specific notifications, select a Config and/or Environment.
-<img src="/docs/assets/zapier_customize.png" className="bordered-img" alt="zapier_customize" decoding="async" loading="lazy"/>
+Select the [Product](../main-concepts.mdx#product) for which you want to receive notifications about Feature Flag or Setting changes.
+</Step>
+<Step>
+For more specific notifications, select a [Config](../main-concepts.mdx#config) and/or [Environment](../main-concepts.mdx#environment).
+<img src="/docs/assets/zapier/zapier_trigger_configure_192dpi.png" alt="zapier_trigger_configure" width="799" height="613" decoding="async" loading="lazy"/>
 </Step>
 </Steps>
 
 
 ### ConfigCat fields
-ConfigCat provide the following fields to include in your flow:
+ConfigCat provides the following fields to include in your flow:
 - **When**: When the change happened
 - **Who (email), Who (full name)**: Who made the change
 - **Where**: To which Config and Environment the change belongs to
@@ -71,11 +75,11 @@ ConfigCat provide the following fields to include in your flow:
 
 ### Configuration in Zapier
 
-<img src="/docs/assets/zapier_config.png" className="bordered-img" alt="zapier_config" decoding="async" loading="lazy"/>
+<img src="/docs/assets/zapier/zapier_slack_message_text_192dpi.png" className="bordered-img" alt="zapier_slack_message_text" width="777" height="120" decoding="async" loading="lazy"/>
 
 ### Result in Slack
 
-<img src="/docs/assets/zapier_slack.png" alt="zapier_slack" decoding="async" loading="lazy"/>
+<img src="/docs/assets/zapier/zapier_slack_message_96dpi.png" alt="zapier_slack" width="659" height="90" decoding="async" loading="lazy"/>
 
 ## Need help?
 
