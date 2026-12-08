@@ -303,7 +303,25 @@ If your workflow doesn't have an integration, you can follow the instructions [h
 
 ## Ignore Files
 
-The `scan` command respects all include and exclude patterns listed inside `.gitignore` and `.ignore` files within the scanned directory.
-In addition, you can create an extra `.ccignore` file with patterns that the scanner must take into account.
+When you run the `scan` command, the CLI collects files under the specified directory and filters them using `.gitignore` rules automatically. 
+You can extend these filters with `.ccignore` or `.ignore` files without changing which files Git tracks.
+Rules in an ignore file apply relative to the directory containing it. 
 
-Each pattern must follow the <a target="_blank" href="https://git-scm.com/docs/gitignore#_pattern_format">gitignore pattern format</a>.
+If the directory is inside a Git repository, the CLI also reads ignore files in every parent directory up to and including the repository root. 
+Those rules apply to files in the scanned subdirectory, even though the CLI does not scan files outside it.
+
+Ignore files closer to a file take precedence over ignore files higher up the directory tree. 
+For example, a rule in `src/.ccignore` can override a rule in the repository root for files under `src`.
+
+The syntax is similar to <a target="_blank" href="https://git-scm.com/docs/gitignore#_pattern_format">Git's ignore syntax</a>: patterns can match file names or paths, `#` starts a comment, and `!` re-includes matching files. For example, a `.ccignore` file could contain:
+
+```text
+# Skip generated files
+generated/
+*.min.js
+
+# Include this file despite the pattern above
+!important.min.js
+```
+
+Use the `--verbose` flag to see which ignore files were used and exactly which files were scanned.
