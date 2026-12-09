@@ -44,7 +44,9 @@ You can enable it for the entire product or for specific environments.
 
 When an environment is approval-required, feature flag changes must first be proposed as a change request and then go through the approval flow. This process can be skipped only by members with **Can bypass approval** permission, described below.
 
-<img src="/docs/assets/change-request/preferences_192dpi.png" alt="Approval flow product preferences" width="1366" height="768" decoding="async" loading="lazy"/>
+<p>
+    <img src="/docs/assets/change-request/preferences_192dpi.png" alt="Approval flow product preferences" width="1366" height="768" decoding="async" loading="lazy"/>
+</p>
 
 ### How to manage permissions for approval flow?
 
@@ -54,17 +56,15 @@ Permission groups include a **Change request approval** permission, which can be
 - **Can approve others**: The member can approve change requests opened by other members.
 - **Can bypass approval**: The member can approve change requests opened by other members, or apply changes directly without going through the approval flow.
 
-<img src="/docs/assets/change-request/permissions_1_192dpi.png" alt="Change request approval permission" width="1366" height="768" decoding="async" loading="lazy"/>
-
-<br />
-<br />
+<p>
+    <img src="/docs/assets/change-request/permissions_1_192dpi.png" alt="Change request approval permission" width="1366" height="768" decoding="async" loading="lazy"/>
+</p>
 
 This permission can be set product-wide or specified per environment.
 
+<p>
 <img src="/docs/assets/change-request/permissions_2_192dpi.png" alt="Change request approval environment specific permission" width="1366" height="768" decoding="async" loading="lazy"/>
-
-<br />
-<br />
+</p>
 
 In approval-required environments:
 
@@ -84,21 +84,29 @@ For scheduled change requests, a member with **Can bypass approval** permission 
 
 To propose changes, make your feature flag modifications on the ConfigCat Dashboard and click **Propose changes** instead of publishing them. This saves them as a change request, which can be reviewed, approved, and applied later.
 
-<img src="/docs/assets/change-request/propose-changes-button_192dpi.png" alt="Propose changes button location" width="1366" height="768" decoding="async" loading="lazy"/>
+<p>
+    <img src="/docs/assets/change-request/propose-changes-button_192dpi.png" alt="Propose changes button location" width="1366" height="768" decoding="async" loading="lazy"/>
+</p>
 
 In the **Create change request** dialog, you can set a title and notes for the change request, and you can also configure whether to send a notification email about this change request to everyone with approval permission.
 
-<img src="/docs/assets/change-request/propose-change-request_192dpi.png" alt="Propose change request" width="1366" height="768" decoding="async" loading="lazy"/>
+<p>
+    <img src="/docs/assets/change-request/propose-change-request_192dpi.png" alt="Propose change request" width="1366" height="768" decoding="async" loading="lazy"/>
+</p>
 
 ## Scheduling changes
 
 A change request can be scheduled to apply the proposed changes automatically at a selected date and time. You can create a scheduled change request by clicking the down arrow next to the **Save & publish changes** or **Propose changes** button and selecting **Schedule changes**.
 
-<img src="/docs/assets/change-request/schedule-changes-button_192dpi.png" alt="Schedule changes button location" width="1366" height="768" decoding="async" loading="lazy"/>
+<p>
+    <img src="/docs/assets/change-request/schedule-changes-button_192dpi.png" alt="Schedule changes button location" width="1366" height="768" decoding="async" loading="lazy"/>
+</p>
 
 In the **Schedule change request** dialog, you can set when the proposed changes should be applied. A non-scheduled change request can also be converted into a scheduled one later, and a scheduled request can be unscheduled at any time, reverting it to a normal, non-scheduled change request.
 
-<img src="/docs/assets/change-request/schedule-change-request-2_192dpi.png" alt="Schedule change request" width="1366" height="768" decoding="async" loading="lazy"/>
+<p>
+    <img src="/docs/assets/change-request/schedule-change-request-2_192dpi.png" alt="Schedule change request" width="1366" height="768" decoding="async" loading="lazy"/>
+</p>
 
 In approval-required environments, a scheduled change request is only applied if it is approved before the scheduled time. If approval is pending, or the change request is otherwise blocked, ConfigCat will not apply it at the planned time.
 
@@ -125,7 +133,9 @@ Change requests allow comments for team discussion. Email notifications are sent
 
 When creating a change request, you can opt in to send a notification email about it to everyone with approval permission. This lets approvers know right away that a change request is waiting for their review, helping the approval process move ahead without anyone having to check the ConfigCat Dashboard manually.
 
-<img src="/docs/assets/change-request/send-notification_192dpi.png" alt="Send notification to approvers" width="1366" height="768" decoding="async" loading="lazy"/>
+<p>
+    <img src="/docs/assets/change-request/send-notification_192dpi.png" alt="Send notification to approvers" width="1366" height="768" decoding="async" loading="lazy"/>
+</p>
 
 ### Re-approval after edits
 
@@ -137,7 +147,9 @@ If the owner edits a change request, for example, by updating the proposed chang
 - **Applied**: The change request has been applied, meaning that the proposed changes have been published.
 - **Closed**: The change request has been closed without being applied. Closed change requests cannot be reopened.
 
-<img src="/docs/assets/change-request/cr_list_192dpi.png" alt="Change request list" width="1366" height="768" decoding="async" loading="lazy"/>
+<p>
+    <img src="/docs/assets/change-request/cr_list_192dpi.png" alt="Change request list" width="1366" height="768" decoding="async" loading="lazy"/>
+</p>
 
 ### Needs approval
 
@@ -147,10 +159,9 @@ A change request is labeled as **Needs approval** when it is in an approval-requ
 
 A change request is labeled as **Needs attention** when there is a blocking issue that prevents it from being applied, either manually or on schedule. The issue must be resolved before the change request can move forward.
 
-<img src="/docs/assets/change-request/conflict_192dpi.png" alt="Change request conflict" width="1366" height="768" decoding="async" loading="lazy"/>
-
-<br />
-<br />
+<p>
+    <img src="/docs/assets/change-request/conflict_192dpi.png" alt="Change request conflict" width="1366" height="768" decoding="async" loading="lazy"/>
+</p>
 
 Possible causes:
 
@@ -167,14 +178,15 @@ This is important because when two change requests modify the same feature flag,
 
 The **Resolve conflicts** dialog shows the changes your change request proposes and the changes that were published concurrently after you created it (or after you last resolved its conflicts).
 
-<img src="/docs/assets/change-request/resolve_conflict_1_192dpi.png" alt="Change request show conflict" width="1366" height="768" decoding="async" loading="lazy"/>
-
-<br />
-<br />
+<p>
+    <img src="/docs/assets/change-request/resolve_conflict_1_192dpi.png" alt="Change request show conflict" width="1366" height="768" decoding="async" loading="lazy"/>
+</p>
 
 You can resolve conflicts in one of these ways:
 
-<img src="/docs/assets/change-request/resolve_conflict_2_192dpi.png" alt="Change request resolve conflict" width="1366" height="768" decoding="async" loading="lazy"/>
+<p>
+    <img src="/docs/assets/change-request/resolve_conflict_2_192dpi.png" alt="Change request resolve conflict" width="1366" height="768" decoding="async" loading="lazy"/>
+</p>
 
 ### Auto-merge
 
