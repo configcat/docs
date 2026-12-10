@@ -154,7 +154,7 @@ The available options depends on the chosen polling mode. However, there are som
 | `defaultUser`      | Sets the default user. [More about default user](#default-user).                                                                                                                                                                                                                                     | `undefined` (none)                                                                                                      |
 | `offline`          | Determines whether the client should be initialized to offline mode. [More about offline mode](#online--offline-mode).                                                                                                                                                                               | `false`                                                                                                                 |
 
-Options also include a property named `setupHook`, which you can use to subscribe to the hooks (events) at the time of initialization. [More about hooks](#hooks).
+Options also include a property named `setupHooks`, which you can use to subscribe to the hooks (events) at the time of initialization. [More about hooks](#hooks).
 
 For example:
 
@@ -649,7 +649,7 @@ Use `cacheTimeToLiveSeconds` option parameter to set cache lifetime.
 ```tsx
 <ConfigCatProvider
   sdkKey="YOUR_SDK_KEY"
-  pollingMode="{PollingMode.LazyLoad}"
+  pollingMode={PollingMode.LazyLoad}
   options={{ cacheTimeToLiveSeconds: 600 }}
 >
   ...
@@ -680,7 +680,7 @@ useEffect(() => {
   client.forceRefreshAsync().then(() => {
     console.log('forceRefreshAsync() invoked');
   });
-});
+}, [client]);
 ```
 
 ## SDK Hooks (not React Hooks) {/* #hooks */}
@@ -746,7 +746,7 @@ export const ConfigCatWithHookComponent = () => {
     return () => {
       client.off('configChanged', hookLogic);
     };
-  });
+  }, [client]);
 
   return <p>configChangedAt: {configChangedAt}</p>;
 };

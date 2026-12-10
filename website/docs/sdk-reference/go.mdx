@@ -204,7 +204,7 @@ custom["SubscriptionType"] = "Pro"
 custom["UserRole"] = "Admin"
 user := &configcat.UserData{Identifier: "#UNIQUE-USER-IDENTIFIER#",
             Email: "john@example.com",
-            Company: "United Kingdom",
+            Country: "United Kingdom",
             Custom: custom}
 ```
 
@@ -284,7 +284,7 @@ When the `user` parameter is specified on the requesting method, it takes preced
 client := configcat.NewCustomClient(configcat.Config{SDKKey: "#YOUR-SDK-KEY#",
         DefaultUser: &configcat.UserData{Identifier: "john@example.com"}})
 
-otherUser = &configcat.UserData{Identifier: "brian@example.com"}
+otherUser := &configcat.UserData{Identifier: "brian@example.com"}
 
 // otherUser will be used at the evaluation process.
 value := client.GetBoolValue("keyOfMyBoolSetting", false, otherUser)
@@ -500,13 +500,13 @@ Alternatively, you can download the config JSON manually, based on your [Data Go
                         // 4  -> IS ONE OF (semver) + semver string array comparison value ("l")
                         // 5  -> IS NOT ONE OF (semver) + semver string array comparison value ("l")
                         // 6  -> < (semver) + semver string comparison value ("s")
-                        // 7  -> <= (semver + semver string comparison value ("s")
+                        // 7  -> <= (semver) + semver string comparison value ("s")
                         // 8  -> > (semver) + semver string comparison value ("s")
-                        // 9  -> >= (semver + semver string comparison value ("s")
+                        // 9  -> >= (semver) + semver string comparison value ("s")
                         // 10 -> = (number) + number comparison value ("d")
-                        // 11 -> <> (number + number comparison value ("d")
+                        // 11 -> <> (number) + number comparison value ("d")
                         // 12 -> < (number) + number comparison value ("d")
-                        // 13 -> <= (number + number comparison value ("d")
+                        // 13 -> <= (number) + number comparison value ("d")
                         // 14 -> > (number) + number comparison value ("d")
                         // 15 -> >= (number) + number comparison value ("d")
                         // 16 -> IS ONE OF (hashed) + string array comparison value ("l")
@@ -526,7 +526,7 @@ Alternatively, you can download the config JSON manually, based on your [Data Go
                         // 30 -> STARTS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 31 -> NOT STARTS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 32 -> ENDS WITH ANY OF (cleartext) + string array comparison value ("l")
-                        // 33 -> NOT ENDS WITH ANY OF (cleartext + string array comparison value ("l")
+                        // 33 -> NOT ENDS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 34 -> ARRAY CONTAINS ANY OF (cleartext) + string array comparison value ("l")
                         // 35 -> ARRAY NOT CONTAINS ANY OF (cleartext) + string array comparison value ("l")
                 "l": [ // comparison value - depending on the comparator, another type of value may need
@@ -657,7 +657,7 @@ Then use your custom cache implementation:
 
 ```go
 client := configcat.NewCustomClient(configcat.Config{SDKKey: "#YOUR-SDK-KEY#",
-    Cache: CustomCache{}})
+    Cache: &CustomCache{}})
 ```
 
 :::info

@@ -21,14 +21,14 @@ export const KotlinSchema = require('@site/src/schema-markup/sdk-reference/kotli
 
 ### 1. Install the ConfigCat SDK
 
-```kotlin title="build.bradle.kts"
+```kotlin title="build.gradle.kts"
 val configcatVersion: String by project
 
 kotlin {
     sourceSets {
         val commonMain by getting {
             dependencies {
-                implementation("com.configcat:configcat-kotlin-client:configcatVersion")
+                implementation("com.configcat:configcat-kotlin-client:$configcatVersion")
             }
         }
     }
@@ -453,7 +453,7 @@ and use the resulting snapshot object to synchronously evaluate feature flags an
 
 ```kotlin
 val client = ConfigCatClient("#YOUR-SDK-KEY#") {
-    pollingMode = autoPoll
+    pollingMode = autoPoll()
 }
 
 // Wait for the client to initialize.
@@ -613,7 +613,7 @@ val client = ConfigCatClient("localhost") {
                         "",
                         arrayOf(
                             PercentageOption(75, SettingsValue(stringValue = "A"), "percentageAVariationID"),
-                            PercentageOption(25, SettingsValue(stringValue = "B"), "percentageAVariationID")
+                            PercentageOption(25, SettingsValue(stringValue = "B"), "percentageBVariationID")
                         ),
                         emptyArray(),
                         SettingsValue(stringValue = "noMatch"),

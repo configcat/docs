@@ -87,7 +87,7 @@ You can configure all ConfigCat related settings inside the `Edit -> Project Set
 
 Add the ConfigCat Dependency to your `.Build.cs` file:
 
-```cpp
+```csharp
 PrivateDependencyModuleNames.AddRange(new string[]
 {
   "ConfigCat"
@@ -130,7 +130,7 @@ UConfigCatSubsystem* ConfigCat = UConfigCatSubsystem::Get(this);
 bool bMyFirstFeatureFlag = ConfigCat->GetBoolValue(TEXT("myFirstFeatureFlag"), false);
 int MySecondFeatureFlag = ConfigCat->GetIntValue(TEXT("mySecondFeatureFlag"), 0);
 double MyThirdFeatureFlag = ConfigCat->GetDoubleValue(TEXT("myThirdFeatureFlag"), 0.0);
-FString MyFourthFeatureFlag = ConfigCat->GetStringValue(TEXT("myForthFeatureFlag"), TEXT(""));
+FString MyFourthFeatureFlag = ConfigCat->GetStringValue(TEXT("myFourthFeatureFlag"), TEXT(""));
 ```
 
 Access value depending on type targeting an user:
@@ -544,13 +544,13 @@ Alternatively, you can download the config JSON manually, based on your [Data Go
                         // 4  -> IS ONE OF (semver) + semver string array comparison value ("l")
                         // 5  -> IS NOT ONE OF (semver) + semver string array comparison value ("l")
                         // 6  -> < (semver) + semver string comparison value ("s")
-                        // 7  -> <= (semver + semver string comparison value ("s")
+                        // 7  -> <= (semver) + semver string comparison value ("s")
                         // 8  -> > (semver) + semver string comparison value ("s")
-                        // 9  -> >= (semver + semver string comparison value ("s")
+                        // 9  -> >= (semver) + semver string comparison value ("s")
                         // 10 -> = (number) + number comparison value ("d")
-                        // 11 -> <> (number + number comparison value ("d")
+                        // 11 -> <> (number) + number comparison value ("d")
                         // 12 -> < (number) + number comparison value ("d")
-                        // 13 -> <= (number + number comparison value ("d")
+                        // 13 -> <= (number) + number comparison value ("d")
                         // 14 -> > (number) + number comparison value ("d")
                         // 15 -> >= (number) + number comparison value ("d")
                         // 16 -> IS ONE OF (hashed) + string array comparison value ("l")
@@ -570,7 +570,7 @@ Alternatively, you can download the config JSON manually, based on your [Data Go
                         // 30 -> STARTS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 31 -> NOT STARTS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 32 -> ENDS WITH ANY OF (cleartext) + string array comparison value ("l")
-                        // 33 -> NOT ENDS WITH ANY OF (cleartext + string array comparison value ("l")
+                        // 33 -> NOT ENDS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 34 -> ARRAY CONTAINS ANY OF (cleartext) + string array comparison value ("l")
                         // 35 -> ARRAY NOT CONTAINS ANY OF (cleartext) + string array comparison value ("l")
                 "l": [ // comparison value - depending on the comparator, another type of value may need
