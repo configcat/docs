@@ -13,7 +13,7 @@ You can integrate the CLI into your CI/CD pipeline or use it with other executio
 
 The following example shows a simple scan execution that prints the scan result to the console. The `scan` command searches for every feature flag and setting key defined within a selected Config.
 
-<img src="/docs/assets/cli/cli-scan.gif" alt="ConfigCat scan command in action" decoding="async" loading="lazy" />
+<img src="/docs/assets/cli/cli-scan_96dpi.gif" width="960" height="600" alt="ConfigCat scan command in action" decoding="async" loading="lazy" />
 
 If you want to see this in action on your project, run the following command in its root folder:
 
@@ -53,11 +53,11 @@ To get the ID of a Config, follow the steps below:
 
 1. Go to your <a target="_blank" href="https://app.configcat.com">ConfigCat Dashboard</a>, select the desired Config, and click the code references icon on one of your feature flags.
 
-<img width="400" src="/docs/assets/cli/scan/code_ref.png" alt="ConfigCat code references button" decoding="async" loading="lazy" />
+<img src="/docs/assets/cli/scan/code_ref_v1.png" width="600" height="252" alt="ConfigCat code references button" decoding="async" loading="lazy" />
 
 2. Copy the Config ID from the highlighted box.
 
-<img src="/docs/assets/cli/scan/config_id.png" alt="ConfigCat Config ID" decoding="async" loading="lazy" />
+<img src="/docs/assets/cli/scan/config_id_v1.png" width="1105" height="680" alt="ConfigCat Config ID" decoding="async" loading="lazy" />
 
 ## How Scanning Works
 
@@ -239,7 +239,7 @@ You have the option to upload scan reports for each branch of your repository to
 Each scan report is associated to one of these branches.
 
 The following screenshot shows how an uploaded report looks like.
-<img src="/docs/assets/cli/scan/scan_report.png" alt="ConfigCat code references report" decoding="async" loading="lazy" />
+<img src="/docs/assets/cli/scan/scan_report_v1.png" width="1293" height="1228" alt="ConfigCat code references report" decoding="async" loading="lazy" />
 
 ### Scanning Git Repositories
 
@@ -298,7 +298,25 @@ If your workflow doesn't have an integration, you can follow the instructions [h
 
 ## Ignore Files
 
-The `scan` command respects all include and exclude patterns listed inside `.gitignore` and `.ignore` files within the scanned directory.
-In addition, you can create an extra `.ccignore` file with patterns that the scanner must take into account.
+When you run the `scan` command, the CLI collects files under the specified directory and filters them using `.gitignore` rules automatically. 
+You can extend these filters with `.ccignore` or `.ignore` files without changing which files Git tracks.
+Rules in an ignore file apply relative to the directory containing it. 
 
-Each pattern must follow the <a target="_blank" href="https://git-scm.com/docs/gitignore#_pattern_format">gitignore pattern format</a>.
+If the directory is inside a Git repository, the CLI also reads ignore files in every parent directory up to and including the repository root. 
+When a scan operation targets a subdirectory, all ignore rules that affect that directory apply, including those defined in the parent directories' ignore files. The CLI processes files in the targeted subdirectory only, but the ignore rules apply to the entire directory structure.
+
+Ignore files closer to a file take precedence over ignore files higher up the directory tree. 
+For example, a rule in `src/.ccignore` can override a rule in the repository root for files under `src`.
+
+The syntax is similar to <a target="_blank" href="https://git-scm.com/docs/gitignore#_pattern_format">Git's ignore syntax</a>: patterns can match file names or paths, `#` starts a comment, and `!` re-includes previously ignored files. For example, a `.ccignore` file could contain:
+
+```text
+# Skip generated files
+generated/
+*.min.js
+
+# Include this file despite the pattern above
+!important.min.js
+```
+
+Use the `--verbose` flag to see which ignore files were used and exactly which files were scanned.

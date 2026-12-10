@@ -36,7 +36,7 @@ Open the <a href="https://app.configcat.com/product/integrations" target="_blank
 Click on Twilio Segment's CONNECT button and set the Twilio Segment Write Key acquired while adding the ConfigCat source in Twilio Segment.
 </Step>
 <Step>
-OPTIONAL - Set the proper server of your Twilio Segment account. <a href="https://segment.com/docs/guides/regional-segment/" target="_blank" rel="noopener noreferrer">More about Segment servers</a>.
+(Optional) Set the proper server of your Twilio Segment account. <a href="https://segment.com/docs/guides/regional-segment/" target="_blank" rel="noopener noreferrer">More about Segment servers</a>.
 </Step>
 <Step>
 You're all set. Go ahead and make some changes to your feature flags, then check your events in Twilio Segment.
@@ -91,9 +91,9 @@ Ensures that feature flag evaluations are sent into the Twilio Segment <a href="
    - Send feature flag evaluation data to Twilio Segment using the `Feature Flag Evaluated` event name. Include the following parameters:
      - `feature_flag_key`: the feature flag's key.
      - `value`: the evaluated feature flag's value or Variation ID.
-     - `variation_id` (optional): the evaluated feature flag's Variation ID.
-     - `userId` (optional): the user object's identifier used during feature flag evaluation.
-     - `user` (optional): the user object used during feature flag evaluation.
+     - `variation_id`: (Optional) the evaluated feature flag's Variation ID.
+     - `userId`: (Optional) the user object's identifier used during feature flag evaluation.
+     - `user`: (Optional) the user object used during feature flag evaluation.
 
 Code samples:
 <Tabs>

@@ -13,7 +13,6 @@
 /docs/advanced/code-references/github-action.mdx
 /docs/advanced/code-references/gitlab-ci.mdx
 /docs/advanced/code-references/manual.mdx
-/docs/advanced/code-references/overview.mdx
 /docs/advanced/config-v2-migration-guide.mdx
 /docs/advanced/config-v2-sdk-compatibility.mdx
 /docs/advanced/config-v2.mdx
@@ -78,7 +77,6 @@
 /docs/integrations/terraform.mdx
 /docs/integrations/trello.mdx
 /docs/integrations/vscode.mdx
-/docs/integrations/zapier.mdx
 /docs/integrations/zoho-flow.mdx
 /docs/main-concepts.mdx
 /docs/network-traffic.mdx
