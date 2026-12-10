@@ -80,7 +80,7 @@ Ensures that feature flag evaluations are logged into [Mixpanel Experiments](htt
    - Send feature flag evaluation data to Mixpanel using the `$experiment_started` event name. Include the following parameters:
      - `Experiment name`: the feature flag's key.
      - `Variant name`: the evaluated feature flag's value or variation ID
-     - `Variation ID` (optional): the evaluated feature flag's variation ID
+     - `Variation ID`: (Optional) the evaluated feature flag's variation ID
    - You can use the [Identify API](https://docs.mixpanel.com/docs/tracking-methods/id-management/identifying-users) in Mixpanel to enrich all your events with feature flag metadata. This way you can easily group/filter your existing Mixpanel events by feature flag evaluations.
 
 Code samples:

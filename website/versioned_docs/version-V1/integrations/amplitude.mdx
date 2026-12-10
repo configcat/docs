@@ -59,7 +59,7 @@ Ensures that feature flag evaluations are logged into <a href="https://amplitude
    - Send feature flag evaluation data to Amplitude using the `$exposure` event name. Include the following parameters:
      - `flag_key`: the feature flag's key.
      - `variant`: the evaluated feature flag's value or variation ID
-     - `variation_id` (optional): the evaluated feature flag's variation ID
+     - `variation_id`: (Optional) the evaluated feature flag's variation ID
    - You can use the <a href="https://www.docs.developers.amplitude.com/analytics/apis/identify-api/" target="_blank" rel="noopener noreferrer">Identify API</a> in Amplitude to enrich all your events with feature flag metadata. This way you can easily group/filter your existing Amplitude events by feature flag evaluations.
 
 Code samples:
@@ -241,7 +241,7 @@ you can integrate with other languages by sending an event to Amplitude with a t
    - `flag_key`: the feature flag's key from the FlagEvaluated hook's EvaluationDetails
    - `variant`: the evaluated feature flag's value or the variationId from the FlagEvaluated hook's EvaluationDetails
    - `variation_id`: the evaluated feature flag's value or the variationId from the FlagEvaluated hook's EvaluationDetails
-   - `user_id` (optional): in case you are using the tracking in a backend component or you don't identify all your event sendings to Amplitude with user details, 
+   - `user_id`: (Optional) in case you are using the tracking in a backend component or you don't identify all your event sendings to Amplitude with user details,
 you have to send the `user_id` property as well to identify your user. You can use the User object's Identifier property from the FlagEvaluated hook or a value that best describes your user.
 </TabItem>
 
