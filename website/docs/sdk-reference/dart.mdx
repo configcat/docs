@@ -175,15 +175,15 @@ If you specify an allowed type but it mismatches the setting kind, an error mess
 
 When relying on type inference and not explicitly specifying the type parameter, be mindful of potential type mismatch issues, especially with number types.
 For example, `client.getValue(key: "keyOfMyDecimalSetting", defaultValue: 0)` will return `defaultValue` (`0`) instead of the actual value of the decimal setting because
-the compiler infers the type as `int` instead of `double`, that is, the call is equivalent to `client.getValue<int>("keyOfMyDecimalSetting", 0)`,
+the compiler infers the type as `int` instead of `double`, that is, the call is equivalent to `client.getValue<int>(key: "keyOfMyDecimalSetting", defaultValue: 0)`,
 which is a type mismatch.
 
 To correctly evaluate a decimal setting, you should use:
 
 ```dart
-var value = client.getValue("keyOfMyDecimalSetting", 0.0);
+var value = await client.getValue(key: "keyOfMyDecimalSetting", defaultValue: 0.0);
 // -or-
-var value = client.getValue<double>("keyOfMyDecimalSetting", 0);
+var value = await client.getValue<double>(key: "keyOfMyDecimalSetting", defaultValue: 0);
 ```
 
 ## Anatomy of `getValueDetails()`
@@ -448,7 +448,7 @@ final client = ConfigCatClient.get(
     sdkKey: '#YOUR-SDK-KEY#',
     options: ConfigCatOptions(
         pollingMode: PollingMode.manualPoll(),
-        hooks: (h) => h.addOnFlagEvaluated((details) => /* handle the event */),
+        hooks: (h) => h.addOnFlagEvaluated((details) { /* handle the event */ }),
     )
 );
 ```
@@ -456,7 +456,7 @@ final client = ConfigCatClient.get(
 or with the `hooks` property of the ConfigCat client:
 
 ```dart
-client.hooks.addOnFlagEvaluated((details) => /* handle the event */);
+client.hooks.addOnFlagEvaluated((details) { /* handle the event */ });
 ```
 
 ## Snapshots and synchronous feature flag evaluation

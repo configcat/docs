@@ -168,7 +168,7 @@ $user = new \ConfigCat\User("john@example.com");
 ```php
 $user = new \ConfigCat\User(
     '#UNIQUE-USER-IDENTIFIER#',
-    'john@example',
+    'john@example.com',
     'United Kingdom',
     [
         'SubscriptionType' => 'Pro',
@@ -481,8 +481,8 @@ You can use the following caching options:
 - PSR-6 cache (e.g. the [redis adapter](https://github.com/php-cache/redis-adapter) for PSR-6):
 
   ```php
-  $client = new \RedisArray(['127.0.0.1:6379', '127.0.0.2:6379']);
-  $pool = new RedisCachePool($client);
+  $redis = new \RedisArray(['127.0.0.1:6379', '127.0.0.2:6379']);
+  $pool = new RedisCachePool($redis);
 
   $client = new \ConfigCat\ConfigCatClient("#YOUR-SDK-KEY#", [
     \ConfigCat\ClientOptions::CACHE => new \ConfigCat\Cache\Psr6Cache($pool),
@@ -504,8 +504,8 @@ You can use the following caching options:
 - PSR-16 cache (e.g. the [redis adapter](https://github.com/php-cache/redis-adapter) for PSR-6 and the [PSR-6 to PSR-16 cache bridge](https://github.com/php-cache/simple-cache-bridge)):
 
   ```php
-  $client = new \RedisArray(['127.0.0.1:6379', '127.0.0.2:6379']);
-  $pool = new RedisCachePool($client);
+  $redis = new \RedisArray(['127.0.0.1:6379', '127.0.0.2:6379']);
+  $pool = new RedisCachePool($redis);
   $simpleCache = new SimpleCacheBridge($pool);
 
   $client = new \ConfigCat\ConfigCatClient("#YOUR-SDK-KEY#", [

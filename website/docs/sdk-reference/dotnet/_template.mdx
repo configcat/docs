@@ -218,7 +218,7 @@ using ConfigCat.Extensions.Hosting;
   {
     "ConfigCat": {
       "DefaultClient": {
-        "SdkKey": "#YOUR-SDK-KEY#",
+        "SdkKey": "#YOUR-SDK-KEY#"
       }
     }
   }
@@ -252,7 +252,7 @@ using ConfigCat.Extensions.Hosting;
   {
     "ConfigCat": {
       "DefaultClient": {
-        "SdkKey": "#YOUR-SDK-KEY#",
+        "SdkKey": "#YOUR-SDK-KEY#"
       }
     }
   }
@@ -290,7 +290,7 @@ using ConfigCat.Extensions.Hosting;
   {
     "ConfigCat": {
       "DefaultClient": {
-        "SdkKey": "#YOUR-SDK-KEY#",
+        "SdkKey": "#YOUR-SDK-KEY#"
       }
     }
   }
@@ -784,7 +784,7 @@ You can set the default User Object either on SDK initialization:
   configCatBuilder.AddDefaultClient(options =>
   {
       options.SdkKey = "#YOUR-SDK-KEY#";
-      options.DefaultUser = new User(identifier: "john@example.com"));
+      options.DefaultUser = new User(identifier: "john@example.com");
   });
   ```
 
@@ -1368,13 +1368,13 @@ Alternatively, you can download the config JSON manually, based on your [Data Go
                         // 4  -> IS ONE OF (semver) + semver string array comparison value ("l")
                         // 5  -> IS NOT ONE OF (semver) + semver string array comparison value ("l")
                         // 6  -> < (semver) + semver string comparison value ("s")
-                        // 7  -> <= (semver + semver string comparison value ("s")
+                        // 7  -> <= (semver) + semver string comparison value ("s")
                         // 8  -> > (semver) + semver string comparison value ("s")
-                        // 9  -> >= (semver + semver string comparison value ("s")
+                        // 9  -> >= (semver) + semver string comparison value ("s")
                         // 10 -> = (number) + number comparison value ("d")
-                        // 11 -> <> (number + number comparison value ("d")
+                        // 11 -> <> (number) + number comparison value ("d")
                         // 12 -> < (number) + number comparison value ("d")
-                        // 13 -> <= (number + number comparison value ("d")
+                        // 13 -> <= (number) + number comparison value ("d")
                         // 14 -> > (number) + number comparison value ("d")
                         // 15 -> >= (number) + number comparison value ("d")
                         // 16 -> IS ONE OF (hashed) + string array comparison value ("l")
@@ -1394,7 +1394,7 @@ Alternatively, you can download the config JSON manually, based on your [Data Go
                         // 30 -> STARTS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 31 -> NOT STARTS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 32 -> ENDS WITH ANY OF (cleartext) + string array comparison value ("l")
-                        // 33 -> NOT ENDS WITH ANY OF (cleartext + string array comparison value ("l")
+                        // 33 -> NOT ENDS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 34 -> ARRAY CONTAINS ANY OF (cleartext) + string array comparison value ("l")
                         // 35 -> ARRAY NOT CONTAINS ANY OF (cleartext) + string array comparison value ("l")
                 "l": [ // comparison value - depending on the comparator, another type of value may need

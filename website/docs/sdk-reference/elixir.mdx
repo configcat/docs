@@ -151,7 +151,7 @@ user_object = ConfigCat.User.new("john@example.com")
 | `custom`     | Optional `Map` for custom attributes of a user for advanced Targeting Rule definitions. E.g. User role, Subscription type. |
 
 ```elixir
-user_object = ConfigCat.User.new("#UNIQUE-USER-IDENTIFIER#", email: "john@example", country: "United Kingdom",
+user_object = ConfigCat.User.new("#UNIQUE-USER-IDENTIFIER#", email: "john@example.com", country: "United Kingdom",
                 custom: %{SubscriptionType: "Pro", UserRole: "Admin"})
 ```
 
@@ -374,8 +374,8 @@ end
 def start(_type, _args) do
   children = [
     # ... other children ...
-    FirstFlags,
-    SecondFlags,
+    MyApp.FirstFlags,
+    MyApp.SecondFlags,
   ]
 
   opts = [strategy: :one_for_one, name: MyApp.Supervisor]
@@ -383,8 +383,8 @@ def start(_type, _args) do
 end
 
 # Calling code:
-FirstFlags.get_value("someKey", "default value")
-SecondFlags.get_value("otherKey", "other default")
+MyApp.FirstFlags.get_value("someKey", "default value")
+MyApp.SecondFlags.get_value("otherKey", "other default")
 ```
 
 #### Explicit Client
@@ -464,7 +464,7 @@ another process which the config changes. You can pass the pid of that process
 as an extra argument:
 
 ```elixir
-def MyModule do
+defmodule MyModule do
   def subscribe_to_config_changes(subscriber_pid) do
     ConfigCat.hooks()
     |> ConfigCat.Hooks.add_on_config_changed({__MODULE__, :on_config_changed, [subscriber_pid]})
@@ -602,13 +602,13 @@ Alternatively, you can download the config JSON manually, based on your [Data Go
                         // 4  -> IS ONE OF (semver) + semver string array comparison value ("l")
                         // 5  -> IS NOT ONE OF (semver) + semver string array comparison value ("l")
                         // 6  -> < (semver) + semver string comparison value ("s")
-                        // 7  -> <= (semver + semver string comparison value ("s")
+                        // 7  -> <= (semver) + semver string comparison value ("s")
                         // 8  -> > (semver) + semver string comparison value ("s")
-                        // 9  -> >= (semver + semver string comparison value ("s")
+                        // 9  -> >= (semver) + semver string comparison value ("s")
                         // 10 -> = (number) + number comparison value ("d")
-                        // 11 -> <> (number + number comparison value ("d")
+                        // 11 -> <> (number) + number comparison value ("d")
                         // 12 -> < (number) + number comparison value ("d")
-                        // 13 -> <= (number + number comparison value ("d")
+                        // 13 -> <= (number) + number comparison value ("d")
                         // 14 -> > (number) + number comparison value ("d")
                         // 15 -> >= (number) + number comparison value ("d")
                         // 16 -> IS ONE OF (hashed) + string array comparison value ("l")
@@ -628,7 +628,7 @@ Alternatively, you can download the config JSON manually, based on your [Data Go
                         // 30 -> STARTS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 31 -> NOT STARTS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 32 -> ENDS WITH ANY OF (cleartext) + string array comparison value ("l")
-                        // 33 -> NOT ENDS WITH ANY OF (cleartext + string array comparison value ("l")
+                        // 33 -> NOT ENDS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 34 -> ARRAY CONTAINS ANY OF (cleartext) + string array comparison value ("l")
                         // 35 -> ARRAY NOT CONTAINS ANY OF (cleartext) + string array comparison value ("l")
                 "l": [ // comparison value - depending on the comparator, another type of value may need
@@ -777,7 +777,7 @@ Provide your own network credentials (username/password), and proxy server setti
 ```elixir
 {ConfigCat, [
     sdk_key: "#YOUR-SDK-KEY#",
-    http_proxy: "https://user@pass:yourproxy.com"
+    http_proxy: "https://user:pass@yourproxy.com"
 ]}
 ```
 
