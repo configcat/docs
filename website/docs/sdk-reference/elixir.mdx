@@ -374,8 +374,8 @@ end
 def start(_type, _args) do
   children = [
     # ... other children ...
-    FirstFlags,
-    SecondFlags,
+    MyApp.FirstFlags,
+    MyApp.SecondFlags,
   ]
 
   opts = [strategy: :one_for_one, name: MyApp.Supervisor]
@@ -383,8 +383,8 @@ def start(_type, _args) do
 end
 
 # Calling code:
-FirstFlags.get_value("someKey", "default value")
-SecondFlags.get_value("otherKey", "other default")
+MyApp.FirstFlags.get_value("someKey", "default value")
+MyApp.SecondFlags.get_value("otherKey", "other default")
 ```
 
 #### Explicit Client
