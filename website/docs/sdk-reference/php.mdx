@@ -309,7 +309,7 @@ You can subscribe to the following events emitted by the _ConfigCat_ client:
 You can subscribe to these events with the `hooks` property of the ConfigCat client:
 
 ```php
-$client->hooks()->addOnFlagEvaluated(function (EvaluationDetails $details) {
+$client->hooks()->addOnFlagEvaluated(function (\ConfigCat\EvaluationDetails $details) {
     /* handle the event */
 });
 ```

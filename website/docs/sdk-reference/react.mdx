@@ -451,11 +451,13 @@ function ButtonComponent() {
 The `custom` dictionary also allows attribute values other than `string` values:
 
 ```tsx
-const userObject = { identifier: '#UNIQUE-USER-IDENTIFIER#' };
-userObject.custom = {
-  Rating: 4.5,
-  RegisteredAt: new Date('2023-11-22T12:34:56.000Z'),
-  Roles: ['Role1', 'Role2'],
+const userObject = {
+  identifier: '#UNIQUE-USER-IDENTIFIER#',
+  custom: {
+    Rating: 4.5,
+    RegisteredAt: new Date('2023-11-22T12:34:56.000Z'),
+    Roles: ['Role1', 'Role2'],
+  },
 };
 ```
 
