@@ -38,7 +38,20 @@ This guide will help you with the Visual Studio Code Extensions installation and
 In the Visual Studio Marketplace, open the [ConfigCat Feature Flags Extension](https://marketplace.visualstudio.com/items?itemName=ConfigCat.configcat-feature-flags).
 </Step>
 <Step>
-Click on the **Install** button.
+Click the **Install** button.
+</Step>
+<Step>
+[Configure extension](#configure-extension).
+</Step>
+</Steps>
+
+### Install from Open VSX Registry
+<Steps>
+<Step>
+In the Open VSX Registry, open the [ConfigCat Feature Flags Extension](https://open-vsx.org/extension/configcat/configcat-feature-flags).
+</Step>
+<Step>
+Click the **Download** button.
 </Step>
 <Step>
 [Configure extension](#configure-extension).
@@ -51,7 +64,7 @@ Click on the **Install** button.
 In Visual Studio Code, open the Extensions page, and search for ConfigCat Feature Flags.
 </Step>
 <Step>
-Click on the **Install** button.
+Click the **Install** button.
 </Step>
 <Step>
 [Configure extension](#configure-extension).
@@ -71,18 +84,30 @@ Authenticate ConfigCat in Visual Studio Code by
    - clicking on the ConfigCat Feature Flags icon on the Activity Bar and clicking on any of the **Authenticate** buttons.
    - or running the **ConfigCat - Log In** command from the Command Palette.
 </Step>
+<Step>
+Copy your ConfigCat Public Management API credentials to the inputs.
+</Step>
+<Step>
+Click **Authorize**.
+</Step>
 </Steps>
 <video className="video" controls muted>
   <source src="/docs/assets/vscode/auth.mp4" type="video/mp4"/>
   Your browser does not support the video tag.
 </video>
 
-### Advanced
+### Advanced - Custom ConfigCat URLs
 
-This section is for you if you use a dedicated hosted/[on-premise](https://configcat.com/on-premise/) ConfigCat instance. In that case, you can specify your custom ConfigCat URLs  in Visual Studio Code. You can do that by executing the `Preferences: Open Workspace Settings` command from the Command Palette and searching for `Extensions/ConfigCat` or clicking the manage button on the ConfigCat Feature Flags extension's page. Important settings:
+This section is for you if you use a dedicated hosted/[on-premise](https://configcat.com/on-premise/) ConfigCat instance. In that case, you can specify your custom ConfigCat URLs  in Visual Studio Code. You can customize the extension behavior. To do that, execute the `Preferences: Open Workspace Settings` command from the Command Palette and search for `Extensions/ConfigCat`, or click the **Manage** button on the ConfigCat Feature Flags extension's page. Important settings:
 
 - **Public Api Base URL**: the base URL for the ConfigCat Public Management API. Defaults to: https://api.configcat.com.
 - **Dashboard Base URL**: the base URL for ConfigCat Dashboard. Defaults to: https://app.configcat.com.
+
+### Advanced - Extension Settings
+You can customize the extension behavior. To do that, execute the `Preferences: Open Workspace Settings` command from the Command Palette and search for `Extensions/ConfigCat`, or click the **Manage** button on the ConfigCat Feature Flags extension's page. Important settings:
+
+- **Open Automatically Searched Feature Flag**: If turned on, the extension automatically opens the Feature Flag after searching it.
+- **Web Authorization Enabled**: If turned on, the extension uses a WebView-based form to authenticate ConfigCat instead of the VSCode commands option.
 
 ## Usage of ConfigCat Feature Flags Views
 
@@ -93,6 +118,7 @@ The ConfigCat Feature Flags Views can be opened by clicking the ConfigCat Featur
 After you successfully connect your ConfigCat Config to your Visual Studio Code Workspace, open the Feature Flags & Settings View and:
 
 - View the connected Config's Feature Flags.
+- Search Feature Flags by name or key in the connected Config.
 - View or Update your Feature Flag's value.
 - Create new Feature Flags.
 - Copy a Feature Flag's key to the clipboard.
@@ -127,6 +153,9 @@ You can add new Targeting Rules with User, Segment or Prerequisite conditions wi
 <Step>
 You can add new Percentage Options to Feature Flags or Targeting Rules
 </Step>
+<Step>
+Publish, Propose or Schedule your changes.
+</Step>
 </Steps>
 
 #### Create a new Feature Flag
@@ -151,12 +180,20 @@ Enter the new Feature Flag key.
 (Optional) Add a hint to your Feature Flag.
 </Step>
 <Step>
-Select **Yes** to confirm the Flag creation.
+Configure the initial values and predefined variations (optional).
+</Step>
+<Step>
+Click **Create**.
+</Step>
+<Step>
+Select the Environment.
+</Step>
+<Step>
+See the Feature Flag in the opened tab.
 </Step>
 </Steps>
 
 #### Copy a Feature Flag's key to the clipboard
-
 <Steps>
 <Step>
 Open the **Feature Flags & Settings** View.
@@ -176,6 +213,25 @@ Find the Flag and click the **Find usage** icon next to the Flag name.
 </Step>
 <Step>
 See the search results in the opened tab.
+</Step>
+</Steps>
+
+#### Search Features Flag in the connected Config
+<Steps>
+<Step>
+Open the **Feature Flags & Settings** View.
+</Step>
+<Step>
+Find and click the "Search Feature Flag" icon in the view header.
+</Step>
+<Step>
+Search for your Feature Flag in the dropdown by name or key.
+</Step>
+<Step>
+See the flag as selected in the **Feature Flags & Settings** view.
+</Step>
+<Step>
+(Optional) If the [Open Automatically Searched Feature Flag settings](#advanced---extension-settings) setting is turned on, select Environment and see the Feature Flag in the opened tab.
 </Step>
 </Steps>
 
@@ -209,7 +265,10 @@ Enter a name for the new Config.
 (Optional) Add a description to your Config.
 </Step>
 <Step>
-(Optional) Connect the new config to your current Workspace.
+Click **Create**.
+</Step>
+<Step>
+The new Config is automatically connected to your current Workspace. You can see the Config's Feature Flags in the **Feature Flags & Settings** view.
 </Step>
 </Steps>
 
@@ -226,7 +285,7 @@ Find the Config you want to connect to your current Workspace under your product
 Click the **Connector** icon next to the Config in the list.
 </Step>
 <Step>
-You can see the Config's Feature Flags in the **Feature Flags & Setting** view.
+You can see the Config's Feature Flags in the **Feature Flags & Settings** view.
 </Step>
 </Steps>
 
