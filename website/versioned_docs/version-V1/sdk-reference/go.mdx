@@ -206,7 +206,7 @@ custom["SubscriptionType"] = "Pro"
 custom["UserRole"] = "Admin"
 user := &configcat.UserData{Identifier: "#UNIQUE-USER-IDENTIFIER#",
             Email: "john@example.com",
-            Company: "United Kingdom",
+            Country: "United Kingdom",
             Custom: custom}
 ```
 
@@ -247,7 +247,7 @@ When the `user` parameter is specified on the requesting method, it takes preced
 client := configcat.NewCustomClient(configcat.Config{SDKKey: "#YOUR-SDK-KEY#",
         DefaultUser: &configcat.UserData{Identifier: "john@example.com"}})
 
-otherUser = &configcat.UserData{Identifier: "brian@example.com"}
+otherUser := &configcat.UserData{Identifier: "brian@example.com"}
 
 // otherUser will be used at the evaluation process.
 value := client.GetBoolValue("keyOfMyBoolSetting", false, otherUser)
@@ -538,7 +538,7 @@ Then use your custom cache implementation:
 
 ```go
 client := configcat.NewCustomClient(configcat.Config{SDKKey: "#YOUR-SDK-KEY#",
-    Cache: CustomCache{}})
+    Cache: &CustomCache{}})
 ```
 
 :::info
@@ -583,10 +583,10 @@ The default logger used by the SDK is [logrus](https://github.com/sirupsen/logru
 #### Using `logrus`
 
 ```go
-import {
+import (
 	"github.com/configcat/go-sdk/v8"
 	"github.com/sirupsen/logrus"
-}
+)
 
 logger := logrus.New()
 logger.SetLevel(logrus.InfoLevel)
@@ -598,10 +598,10 @@ client := configcat.NewCustomClient(configcat.Config{SDKKey: "#YOUR-SDK-KEY#",
 #### Using the default logger
 
 ```go
-import {
+import (
 	"github.com/configcat/go-sdk/v8"
 	"github.com/sirupsen/logrus"
-}
+)
 
 client := configcat.NewCustomClient(configcat.Config{SDKKey: "#YOUR-SDK-KEY#",
     Logger: configcat.DefaultLogger(configcat.LogLevelInfo)})

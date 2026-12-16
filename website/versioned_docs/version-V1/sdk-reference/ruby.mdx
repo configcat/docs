@@ -173,7 +173,7 @@ user_object = ConfigCat::User.new('john@example.com')
 | `custom`     | Optional `dictionary of strings` representing the custom attributes of a user for advanced Targeting Rule definitions. e.g. User role, Subscription type. |
 
 ```ruby
-user_object = ConfigCat::User.new('#UNIQUE-USER-IDENTIFIER#', email: 'john@example', country: 'United Kingdom',
+user_object = ConfigCat::User.new('#UNIQUE-USER-IDENTIFIER#', email: 'john@example.com', country: 'United Kingdom',
                 custom: {'SubscriptionType': 'Pro', 'UserRole': 'Admin'})
 ```
 

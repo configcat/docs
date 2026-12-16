@@ -85,7 +85,7 @@ You can configure all ConfigCat related settings inside the `Edit -> Project Set
 
 Add the ConfigCat Dependency to your `.Build.cs` file:
 
-```cpp
+```csharp
 PrivateDependencyModuleNames.AddRange(new string[]
 {
   "ConfigCat"
@@ -128,7 +128,7 @@ UConfigCatSubsystem* ConfigCat = UConfigCatSubsystem::Get(this);
 bool bMyFirstFeatureFlag = ConfigCat->GetBoolValue(TEXT("myFirstFeatureFlag"), false);
 int MySecondFeatureFlag = ConfigCat->GetIntValue(TEXT("mySecondFeatureFlag"), 0);
 double MyThirdFeatureFlag = ConfigCat->GetDoubleValue(TEXT("myThirdFeatureFlag"), 0.0);
-FString MyFourthFeatureFlag = ConfigCat->GetStringValue(TEXT("myForthFeatureFlag"), TEXT(""));
+FString MyFourthFeatureFlag = ConfigCat->GetStringValue(TEXT("myFourthFeatureFlag"), TEXT(""));
 ```
 
 Access value depending on type targeting an user:

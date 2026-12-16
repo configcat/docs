@@ -139,7 +139,7 @@ auto user = ConfigCatUser("#USER-IDENTIFIER#");
 auto value = client->getValue(
     "keyOfMySetting", // key
     false, // defaultValue
-    &user, // Optional User Object
+    &user // Optional User Object
 );
 ```
 
@@ -158,7 +158,7 @@ auto user = ConfigCatUser("#USER-IDENTIFIER#");
 auto details = client->getValueDetails(
     "keyOfMySetting", // key
     false, // defaultValue
-    &user, // Optional User Object
+    &user // Optional User Object
 );
 ```
 
@@ -343,7 +343,7 @@ auto client = ConfigCatClient::get("#YOUR-SDK-KEY#", &options);
 or with the  `getHooks()` method of the ConfigCat client:
 
 ```cpp
-client->getHooks->addOnFlagEvaluated([](const EvaluationDetails& details) { /* onFlagEvaluated callback */ });
+client->getHooks()->addOnFlagEvaluated([](const EvaluationDetails& details) { /* onFlagEvaluated callback */ });
 ```
 
 ## Online / Offline mode
@@ -530,7 +530,7 @@ auto client = ConfigCatClient::get("#YOUR-SDK-KEY#");
 
 // invoke with User Object
 auto user = ConfigCatUser("#UNIQUE-USER-IDENTIFIER#");
-auto allValueDetails = client->getAllValueDetails(&user)
+auto allValueDetails = client->getAllValueDetails(&user);
 ```
 
 ## Custom Cache

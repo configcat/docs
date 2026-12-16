@@ -367,7 +367,7 @@ final client = ConfigCatClient.get(
     options: ConfigCatOptions(
         pollingMode: PollingMode.manualPoll(),
         hooks: Hooks(
-            onFlagEvaluated: (details) => /* handle the event */
+            onFlagEvaluated: (details) { /* handle the event */ }
         )
     )
 );
@@ -376,7 +376,7 @@ final client = ConfigCatClient.get(
 or with the `hooks` property of the ConfigCat client:
 
 ```dart
-client.hooks.addOnFlagEvaluated((details) => /* handle the event */);
+client.hooks.addOnFlagEvaluated((details) { /* handle the event */ });
 ```
 
 ## Online / Offline mode
