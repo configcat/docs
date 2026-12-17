@@ -172,20 +172,22 @@ user_object = User('john@example.com')
 ```python
 user_object = User(
   '#UNIQUE-USER-IDENTIFIER#',
-  'john@example',
+  'john@example.com',
   'United Kingdom',
-  { SubscriptionType: 'Pro', UserRole: 'Admin' }
+  {'SubscriptionType': 'Pro', 'UserRole': 'Admin'}
 )
 ```
 
 The `custom` dictionary also allows attribute values other than `string` values:
 
 ```python
+from datetime import datetime
+
 user_object = User(
     '#UNIQUE-USER-IDENTIFIER#',
     custom={
         'Rating': 4.5,
-        'RegisteredAt': datetime.fromisoformat('2023-11-22 12:34:56 +00:00'),
+        'RegisteredAt': datetime.fromisoformat('2023-11-22T12:34:56+00:00'),
         'Roles': [ 'Role1', 'Role2' ]
     }
 )
@@ -512,13 +514,13 @@ Alternatively, you can download the config JSON manually, based on your [Data Go
                         // 4  -> IS ONE OF (semver) + semver string array comparison value ("l")
                         // 5  -> IS NOT ONE OF (semver) + semver string array comparison value ("l")
                         // 6  -> < (semver) + semver string comparison value ("s")
-                        // 7  -> <= (semver + semver string comparison value ("s")
+                        // 7  -> <= (semver) + semver string comparison value ("s")
                         // 8  -> > (semver) + semver string comparison value ("s")
-                        // 9  -> >= (semver + semver string comparison value ("s")
+                        // 9  -> >= (semver) + semver string comparison value ("s")
                         // 10 -> = (number) + number comparison value ("d")
-                        // 11 -> <> (number + number comparison value ("d")
+                        // 11 -> <> (number) + number comparison value ("d")
                         // 12 -> < (number) + number comparison value ("d")
-                        // 13 -> <= (number + number comparison value ("d")
+                        // 13 -> <= (number) + number comparison value ("d")
                         // 14 -> > (number) + number comparison value ("d")
                         // 15 -> >= (number) + number comparison value ("d")
                         // 16 -> IS ONE OF (hashed) + string array comparison value ("l")
@@ -538,7 +540,7 @@ Alternatively, you can download the config JSON manually, based on your [Data Go
                         // 30 -> STARTS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 31 -> NOT STARTS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 32 -> ENDS WITH ANY OF (cleartext) + string array comparison value ("l")
-                        // 33 -> NOT ENDS WITH ANY OF (cleartext + string array comparison value ("l")
+                        // 33 -> NOT ENDS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 34 -> ARRAY CONTAINS ANY OF (cleartext) + string array comparison value ("l")
                         // 35 -> ARRAY NOT CONTAINS ANY OF (cleartext) + string array comparison value ("l")
                 "l": [ // comparison value - depending on the comparator, another type of value may need

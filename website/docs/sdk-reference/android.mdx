@@ -21,11 +21,11 @@ This SDK is mainly for Java-based Android applications. For a more modern Androi
 
 <a href="https://github.com/configcat/android-sdk" target="_blank">ConfigCat Android (Java) SDK on GitHub</a>
 
-### Compatibility
+## Compatibility
 
 The minimum supported Android SDK version is 21 (Lollipop).
 
-### R8 (ProGuard)
+## R8 (ProGuard)
 
 When you use R8 or ProGuard, the aar artifact automatically applies the [included rules](https://github.com/configcat/android-sdk/blob/master/configcat-proguard-rules.pro) for the SDK.
 
@@ -394,7 +394,7 @@ Use the `cacheRefreshIntervalInSeconds` parameter of the `PollingModes.lazyLoad(
 
 ```java
 ConfigCatClient client = ConfigCatClient.get("#YOUR-SDK-KEY#", options -> {
-    options.pollingMode(PollingModes.lazyLoad(60 /* the cache will expire in 120 seconds */));
+    options.pollingMode(PollingModes.lazyLoad(60 /* the cache will expire in 60 seconds */));
 });
 ```
 
@@ -509,12 +509,12 @@ ConfigCatClient client = ConfigCatClient.get("localhost", options -> {
 You can get the keys for all available feature flags and settings by calling the `getAllKeys()` or `getAllKeysAsync()` method of the `ConfigCatClient`.
 
 ```java
-ConfigCatClient client = new ConfigCatClient("#YOUR-SDK-KEY#");
+ConfigCatClient client = ConfigCatClient.get("#YOUR-SDK-KEY#");
 java.util.Collection<String> keys = client.getAllKeys();
 ```
 
 ```java
-ConfigCatClient client = new ConfigCatClient("#YOUR-SDK-KEY#");
+ConfigCatClient client = ConfigCatClient.get("#YOUR-SDK-KEY#");
 client.getAllKeysAsync().thenAccept(keys -> {
     // use the keys
 });
@@ -525,20 +525,20 @@ client.getAllKeysAsync().thenAccept(keys -> {
 Evaluates and returns the values of all feature flags and settings. Passing a User Object is optional.
 
 ```java
-ConfigCatClient client = new ConfigCatClient("#YOUR-SDK-KEY#");
+ConfigCatClient client = ConfigCatClient.get("#YOUR-SDK-KEY#");
 Map<String, Object> settingValues = client.getAllValues();
 
 // invoke with User Object
-User user = User.newBuilder().build("#UNIQUE-USER-IDENTIFIER#")
+User user = User.newBuilder().build("#UNIQUE-USER-IDENTIFIER#");
 Map<String, Object> settingValuesTargeting = client.getAllValues(user);
 ```
 
 ```java
-ConfigCatClient client = new ConfigCatClient("#YOUR-SDK-KEY#");
+ConfigCatClient client = ConfigCatClient.get("#YOUR-SDK-KEY#");
 client.getAllValuesAsync().thenAccept(settingValues -> { });
 
 // invoke with User Object
-User user = User.newBuilder().build("#UNIQUE-USER-IDENTIFIER#")
+User user = User.newBuilder().build("#UNIQUE-USER-IDENTIFIER#");
 client.getAllValuesAsync(user).thenAccept(settingValuesTargeting -> { });
 ```
 
@@ -631,7 +631,7 @@ You can set the maximum wait time for a ConfigCat HTTP response by using OkHttpC
 
 ```java
 ConfigCatClient client = ConfigCatClient.get("#YOUR-SDK-KEY#", options -> {
-    .httpClient(new OkHttpClient.Builder()
+    options.httpClient(new OkHttpClient.Builder()
                 .readTimeout(2, TimeUnit.SECONDS) // set the read timeout to 2 seconds
                 .build());
 });

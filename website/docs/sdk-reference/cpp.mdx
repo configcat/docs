@@ -133,7 +133,7 @@ auto user = ConfigCatUser::create("#USER-IDENTIFIER#");
 auto value = client->getValue(
     "keyOfMySetting", // key
     false, // defaultValue
-    user, // Optional User Object
+    user // Optional User Object
 );
 ```
 
@@ -171,7 +171,7 @@ auto user = ConfigCatUser::create("#USER-IDENTIFIER#");
 auto details = client->getValueDetails(
     "keyOfMySetting", // key
     false, // defaultValue
-    user, // Optional User Object
+    user // Optional User Object
 );
 ```
 
@@ -239,7 +239,7 @@ auto user = ConfigCatUser::create(
         { "RegisteredAt",  make_datetime(2023, 11, 22, 12, 34, 56) },
         { "Roles", std::vector<std::string>{"Role1", "Role2"} }
     } // custom
-)
+);
 ```
 
 ### User Object Attribute Types
@@ -307,7 +307,7 @@ client->setDefaultUser(user);
 auto otherUser = ConfigCatUser::create("brian@example.com");
 
 // otherUser will be used at the evaluation process.
-auto value = client->getValue("keyOfMySetting", false, otherUser.get());
+auto value = client->getValue("keyOfMySetting", false, otherUser);
 ```
 
 For deleting the default user, you can do the following:
@@ -415,7 +415,7 @@ auto client = ConfigCatClient::get("#YOUR-SDK-KEY#", &options);
 or with the  `getHooks()` method of the ConfigCat client:
 
 ```cpp
-client->getHooks->addOnFlagEvaluated([](const EvaluationDetailsBase& details) { /* onFlagEvaluated callback */ });
+client->getHooks()->addOnFlagEvaluated([](const EvaluationDetailsBase& details) { /* onFlagEvaluated callback */ });
 ```
 
 ## Online / Offline mode
@@ -541,13 +541,13 @@ Alternatively, you can download the config JSON manually, based on your [Data Go
                         // 4  -> IS ONE OF (semver) + semver string array comparison value ("l")
                         // 5  -> IS NOT ONE OF (semver) + semver string array comparison value ("l")
                         // 6  -> < (semver) + semver string comparison value ("s")
-                        // 7  -> <= (semver + semver string comparison value ("s")
+                        // 7  -> <= (semver) + semver string comparison value ("s")
                         // 8  -> > (semver) + semver string comparison value ("s")
-                        // 9  -> >= (semver + semver string comparison value ("s")
+                        // 9  -> >= (semver) + semver string comparison value ("s")
                         // 10 -> = (number) + number comparison value ("d")
-                        // 11 -> <> (number + number comparison value ("d")
+                        // 11 -> <> (number) + number comparison value ("d")
                         // 12 -> < (number) + number comparison value ("d")
-                        // 13 -> <= (number + number comparison value ("d")
+                        // 13 -> <= (number) + number comparison value ("d")
                         // 14 -> > (number) + number comparison value ("d")
                         // 15 -> >= (number) + number comparison value ("d")
                         // 16 -> IS ONE OF (hashed) + string array comparison value ("l")
@@ -567,7 +567,7 @@ Alternatively, you can download the config JSON manually, based on your [Data Go
                         // 30 -> STARTS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 31 -> NOT STARTS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 32 -> ENDS WITH ANY OF (cleartext) + string array comparison value ("l")
-                        // 33 -> NOT ENDS WITH ANY OF (cleartext + string array comparison value ("l")
+                        // 33 -> NOT ENDS WITH ANY OF (cleartext) + string array comparison value ("l")
                         // 34 -> ARRAY CONTAINS ANY OF (cleartext) + string array comparison value ("l")
                         // 35 -> ARRAY NOT CONTAINS ANY OF (cleartext) + string array comparison value ("l")
                 "l": [ // comparison value - depending on the comparator, another type of value may need
@@ -682,7 +682,7 @@ auto client = ConfigCatClient::get("#YOUR-SDK-KEY#");
 
 // invoke with User Object
 auto user = ConfigCatUser::create("#UNIQUE-USER-IDENTIFIER#");
-auto allValueDetails = client->getAllValueDetails(user)
+auto allValueDetails = client->getAllValueDetails(user);
 ```
 
 ## Custom Cache

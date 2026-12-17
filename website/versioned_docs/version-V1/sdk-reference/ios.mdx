@@ -266,6 +266,7 @@ let isMyAwesomeFeatureEnabled = await client.getValue(
     for: "keyOfMySetting", // Setting Key
     defaultValue: false, // Default value
     user: ConfigCatUser(identifier: "#UNIQUE-USER-IDENTIFIER#") // Optional User Object
+)
 
 if isMyAwesomeFeatureEnabled {
     doTheNewThing()
@@ -323,6 +324,7 @@ let details = await client.getValueDetails(
     for: "keyOfMySetting", // Setting Key
     defaultValue: false, // Default value
     user: ConfigCatUser(identifier: "#UNIQUE-USER-IDENTIFIER#") // Optional User Object
+)
 ```
 
 </TabItem>
@@ -609,13 +611,13 @@ When the `user` parameter is specified on the requesting method, it takes preced
 <TabItem value="swift" label="Swift">
 
 ```swift
-et user = ConfigCatUser(identifier: "john@example.com")
+let user = ConfigCatUser(identifier: "john@example.com")
 client.setDefaultUser(user)
 
 let otherUser = ConfigCatUser(identifier: "brian@example.com")
 
 // otherUser will be used at the evaluation process.
-let value = await client.getValue(for: 'keyOfMySetting', defaultValue: false, user: otherUser)
+let value = await client.getValue(for: "keyOfMySetting", defaultValue: false, user: otherUser)
 ```
 
 </TabItem>
@@ -1123,7 +1125,7 @@ let client = ConfigCatClient.get(sdkKey: "#YOUR-SDK-KEY#") { options in
 ConfigCatClient* client = [ConfigCatClient getWithSdkKey:@"#YOUR-SDK-KEY#"
                                             configurator:^(ConfigCatOptions* options) {
 
-    options.configCache = [MyCustomCache alloc];
+    options.configCache = [[MyCustomCache alloc] init];
 }];
 ```
 

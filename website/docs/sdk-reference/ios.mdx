@@ -216,7 +216,7 @@ let client = ConfigCatClient.get(sdkKey: "#YOUR-SDK-KEY#") { options in
 ConfigCatClient* client = [ConfigCatClient getWithSdkKey:@"#YOUR-SDK-KEY#"
                                             configurator:^(ConfigCatOptions* options) {
     options.pollingMode = [PollingModes manualPoll];
-    options.logLevel = LogLevelInfo;
+    options.logLevel = ConfigCatLogLevelInfo;
 }];
 ```
 
@@ -275,6 +275,7 @@ let isMyAwesomeFeatureEnabled = await client.getValue(
     for: "keyOfMySetting", // Setting Key
     defaultValue: false, // Default value
     user: ConfigCatUser(identifier: "#UNIQUE-USER-IDENTIFIER#") // Optional User Object
+)
 
 if isMyAwesomeFeatureEnabled {
     doTheNewThing()
@@ -362,6 +363,7 @@ let details = await client.getValueDetails(
     for: "keyOfMySetting", // Setting Key
     defaultValue: false, // Default value
     user: ConfigCatUser(identifier: "#UNIQUE-USER-IDENTIFIER#") // Optional User Object
+)
 ```
 
 </TabItem>
@@ -636,13 +638,13 @@ When the `user` parameter is specified on the requesting method, it takes preced
 <TabItem value="swift" label="Swift">
 
 ```swift
-et user = ConfigCatUser(identifier: "john@example.com")
+let user = ConfigCatUser(identifier: "john@example.com")
 client.setDefaultUser(user)
 
 let otherUser = ConfigCatUser(identifier: "brian@example.com")
 
 // otherUser will be used at the evaluation process.
-let value = await client.getValue(for: 'keyOfMySetting', defaultValue: false, user: otherUser)
+let value = await client.getValue(for: "keyOfMySetting", defaultValue: false, user: otherUser)
 ```
 
 </TabItem>
@@ -1225,7 +1227,7 @@ You have the option to inject your custom cache implementation into the client. 
 <TabItem value="swift" label="Swift">
 
 ```swift
-@import ConfigCat
+import ConfigCat
 
 public class MyCustomCache: ConfigCache {
     public func read(key: String) throws -> String {
@@ -1287,7 +1289,7 @@ let client = ConfigCatClient.get(sdkKey: "#YOUR-SDK-KEY#") { options in
 ConfigCatClient* client = [ConfigCatClient getWithSdkKey:@"#YOUR-SDK-KEY#"
                                             configurator:^(ConfigCatOptions* options) {
 
-    options.configCache = [MyCustomCache alloc];
+    options.configCache = [[MyCustomCache alloc] init];
 }];
 ```
 
@@ -1408,7 +1410,7 @@ You can override the default logger with your custom implementation via the `log
 <TabItem value="swift" label="Swift">
 
 ```swift
-@import ConfigCat
+import ConfigCat
 
 class MyCustomLogger: ConfigCatLogger {
     func debug(message: String) {
@@ -1486,7 +1488,7 @@ let client = ConfigCatClient.get(sdkKey: "#YOUR-SDK-KEY#") { options in
 ConfigCatClient* client = [ConfigCatClient getWithSdkKey:@"#YOUR-SDK-KEY#"
                                             configurator:^(ConfigCatOptions* options) {
 
-    options.logger = [MyCustomLogger alloc];
+    options.logger = [[MyCustomLogger alloc] init];
 }];
 ```
 
