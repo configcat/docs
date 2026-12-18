@@ -14,7 +14,7 @@ const features = [
     links: [
       { url: 'getting-started', title: 'Getting Started' },
       { url: 'main-concepts', title: 'Main Concepts' },
-      { url: 'organization', title: 'Organization & Roles' },
+      { url: 'team-members-and-permissions', title: 'Team Members & Permissions' },
       { url: 'targeting/targeting-overview', title: 'Targeting' },
       { url: 'advanced/predefined-variations', title: 'Predefined Variations vs Free‑Form Values' },
       { url: 'change-requests', title: 'Approval Flow & Scheduled Changes' },

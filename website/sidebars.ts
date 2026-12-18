@@ -12,7 +12,7 @@ const docs: SidebarConfig = [
     items: [
       'getting-started',
       'main-concepts',
-      'organization',
+      'team-members-and-permissions',
       {
         label: 'Targeting',
         type: 'category',
@@ -84,11 +84,8 @@ const docs: SidebarConfig = [
     collapsed: false,
     collapsible: true,
     className: 'icon team-icon',
-    link: {
-      type: 'doc',
-      id: 'advanced/team-management/team-management-basics',
-    },
     items: [
+      'advanced/team-management/roles-and-permissions',
       'advanced/team-management/single-sign-on-sso',
       'advanced/team-management/auto-assign-users',
       {

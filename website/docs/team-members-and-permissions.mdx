@@ -1,0 +1,185 @@
+---
+id: team-members-and-permissions
+title: Team Members & Permissions
+description: Invite your colleagues to collaborate as team members and control what they can access and the actions they can perform within your organizations and products.
+---
+
+Invite your colleagues to collaborate on feature flags in ConfigCat. You can manage team members and control what they can access and what actions they can perform within your organization and its products.
+
+## Team Members
+
+You can manage team members at both organization and product levels. Your assigned roles and permissions determine which pages you can access and what actions you can perform on the [ConfigCat Dashboard](https://app.configcat.com).
+
+### Invite team members
+
+You can add members to your organization by inviting them to a product. Once they accept the invitation, you can change their permissions and grant them access to other products within the organization. 
+
+To invite team members:
+
+1. Find your product in the left sidebar on the [ConfigCat Dashboard](https://app.configcat.com).
+
+2. Click the three-dot menu next to the product's name and select **Invite team members**.
+
+    <img src="/docs/assets/team-members-and-permissions/invite-team-members-menu_192dpi.png" alt="Invite team members menu" width="400" height="623" decoding="async" loading="lazy" />
+
+3. Enter the invitees' email addresses as a comma-separated list.
+4. If you have created additional [permission groups](#product-permission-groups), select the one you want to assign to your invitees. 
+5. Click **SEND INVITATION EMAIL**.
+
+    <img src="/docs/assets/team-members-and-permissions/invite-team-members-dialog_192dpi.png" alt="Invite team members dialog" width="633" height="458" decoding="async" loading="lazy" />
+
+    Each invitee will receive an email with instructions on how to join your product. 
+
+### Manage team members at organization level
+
+You need the Organization Admin role to access the [Members & Roles](https://app.configcat.com/organization/members) page.
+
+1. Click your organization's name at the top of the left sidebar on the [ConfigCat Dashboard](https://app.configcat.com). 
+2. Select **Manage organization** > **Members & Roles**.
+
+    <img src="/docs/assets/team-members-and-permissions/organization-members-and-roles-menu_192dpi.png" alt="Organization members and roles menu" width="383" height="543" decoding="async" loading="lazy" />
+
+    On this page, you can view all organization members, pending invitations, and join requests.
+
+    <img src="/docs/assets/team-members-and-permissions/organization-members-and-roles_192dpi.png" alt="Organization members and roles" width="1366" height="768" decoding="async" loading="lazy" />
+
+    From this page, you can:
+
+    - Invite new team members
+    - Manage pending invitations, including changing the assigned permission group
+    - Review and manage join requests
+    - Manage organization roles
+    - Manage product memberships and assign permission groups
+    - View members' two-factor authentication (2FA) status
+    - Remove members from the organization
+
+    Click the pencil next to a member's name to edit their roles and product membership. To remove a member from the organization, click the trash icon next to their name.
+
+### Manage team members at product level
+
+You can manage team members and their assigned permission groups separately for each product. 
+
+You can access the **Team Members** page if you are an Organization Admin or have permission to manage team members in the product. 
+
+1. Find your product in the left sidebar on the [ConfigCat Dashboard]( https://app.configcat.com). 
+2. Click the three-dot menu next to the product's name and select **Team Members**. 
+
+    On this page, you can view product members, their assigned permission groups, pending invitations, and join requests.
+
+    <img src="/docs/assets/team-members-and-permissions/product-team-members_192dpi.png" alt="Product team members" width="1366" height="768" decoding="async" loading="lazy" />
+
+    Depending on your permissions, you can:
+
+    - Invite new team members
+    - Manage pending invitations, including changing the assigned permission group
+    - Approve or decline requests to join the product
+    - Change members' assigned permission groups
+    - Remove members from the product
+
+    :::note
+    Removing a member from a product does not affect their access to other products within the organization.
+    :::
+
+## Automatically add team members
+
+You can also automate membership and permission assignments using the following features: 
+
+- [Auto-Assign Users](https://configcat.com/docs/advanced/team-management/auto-assign-users/): Automatically add users who sign up with an email domain belonging to a verified domain and assign predefined roles and permissions. 
+- [User Provisioning (SCIM)](https://configcat.com/docs/advanced/team-management/scim/scim-overview/) - Synchronize users and groups from your identity provider and assign permissions based on group membership.
+
+## Team authentication
+
+Organization Admins can enforce two-factor authentication (2FA) for organization members and configure [Single Sign-On (SSO)](https://configcat.com/docs/advanced/team-management/single-sign-on-sso/) on the [Authentication & Provisioning page](https://test-app.configcat.com/organization/authentication).
+
+## Roles and permissions
+
+Permissions in ConfigCat are managed through organization roles and product permission groups:
+
+- **Organization roles**: Control organization-level administration and billing.
+- **Product permission groups**: control access to products and their resources, including individual environments.
+
+### Organization roles
+
+There are two organization-level roles in ConfigCat: Organization Admin and Billing Manager. 
+
+When ConfigCat creates an organization for you, you are automatically assigned both roles. These roles are independent of each other, and a member can hold either role, both roles, or neither.
+
+#### Organization Admin role
+
+Organization Admins can manage their organization, its members, settings, and all its products. They have full access to all products within the organization, and their permissions cannot be restricted through permission groups. 
+
+The Organization Admin role does not include billing permissions. Organization Admins cannot manage billing information, change the subscription plan, or assign or remove Billing Managers unless they also hold the [Billing Manager](#billing-manager-role) role.
+
+##### Assign the Organization Admin role
+
+Only existing Organization Admins can grant or remove the Organization Admin role. 
+
+You can only assign this role to existing organization members. If the person is not yet a member, [invite them to a product](#invite-team-members) and wait until they accept the invitation. 
+
+1. Open the [Members & Roles](#invite-team-members) page.
+2. Click the pencil icon next to their name.
+3. Select **Organization Admin**.
+4. Click **MODIFY PERMISSIONS**.
+
+    <img src="/docs/assets/team-members-and-permissions/assign-organization-admin-role_192dpi.png" alt="Assign organization admin role" width="603" height="602" decoding="async" loading="lazy" />
+
+#### Billing Manager role
+
+Billing Managers can view and manage billing information, access invoices, change the organization's subscription plan, and assign or remove the Billing Manager role. 
+
+The Billing Manager role does not automatically grant access to products.
+
+##### Assign the Billing Manager role
+
+Only existing Billing Managers can grant or remove the Billing Manager role. 
+
+You can only assign this role to existing organization members. If the person is not yet a member, [invite them to a product](#invite-team-members) and wait until they accept the invitation. If you do not have permission to invite team members, ask an Organization Admin to invite them. 
+
+1. Click your organization's name at the top of the left sidebar on the [ConfigCat Dashboard](https://app.configcat.com).
+3. Select **Billing & Invoices.**
+4. Scroll down to the **Billing Managers** section.
+5. Click **ADD BILLING MANAGER.**
+6. Select the member from the list.
+
+    <img src="/docs/assets/team-members-and-permissions/add-billing-manager-dialog_192dpi.png" alt="Add billing manager dialog" width="1366" height="768" decoding="async" loading="lazy" />
+
+    If you hold both the Organization Admin and Billing Manager roles, you can also assign the Billing Manager role from the [Members & Roles](https://app.configcat.com/organization/members) page.
+
+### Product permission groups
+
+A *permission group* is a collection of permissions that defines what team members can access and what actions they can perform within a product. 
+
+Each product has its own permission groups. You can create different permissions groups for developers, QA engineers, product managers, and other team members based on their responsibilities.
+
+A member can belong to different permission groups in different products, but **only to one permission group per product**.
+
+:::note
+Membership in a product's **Product Administrators** permission group does not automatically grant the Organization Admin role. 
+
+Organization Admins have full access to all products within their organization, regardless of their assigned permission group.
+:::
+
+#### Manage permission groups
+
+1. Find your product in the left sidebar on the [ConfigCat Dashboard](https://app.configcat.com).   
+2. Click the three-dot menu next to the Product's name and select **Permission Groups.**
+
+    <img src="/docs/assets/team-members-and-permissions/permission-groups-menu_192dpi.png" alt="Permission groups menu" width="414" height="628" decoding="async" loading="lazy" />
+
+    On the Permission Groups page, you can create new permission groups or edit existing ones.
+
+    <img src="/docs/assets/team-members-and-permissions/permission-groups_192dpi.png" alt="Permission groups" width="1366" height="768" decoding="async" loading="lazy" />
+
+#### Assign members to permission groups
+
+You can assign members to a permission group when inviting them to a product or change their assigned permission group later: 
+
+1. Open the product's **Team Members** page.
+2. Select a different permission group for the member.
+
+    <img src="/docs/assets/team-members-and-permissions/assign-member-to-permission-group_192dpi.png" alt="Assign member to permission group" width="1366" height="768" decoding="async" loading="lazy" />
+
+    Organization Admins can also manage permission group assignments from the organization's **Members & Roles** page.
+
+    For a detailed description of available permissions and configuration examples, see the [**Roles & Permissions**](/advanced/team-management/roles-and-permissions/) guide.
+
