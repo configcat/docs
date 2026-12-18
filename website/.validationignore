@@ -39,7 +39,6 @@
 /docs/advanced/team-management/scim/identity-providers/onelogin.mdx
 /docs/advanced/team-management/scim/overview.mdx
 /docs/advanced/team-management/single-sign-on-sso.mdx
-/docs/advanced/team-management/team-management-basics.mdx
 /docs/advanced/troubleshooting.mdx
 /docs/faq.mdx
 /docs/getting-started.mdx
@@ -81,7 +80,6 @@
 /docs/main-concepts.mdx
 /docs/network-traffic.mdx
 /docs/news.mdx
-/docs/organization.mdx
 /docs/purchase.mdx
 /docs/requests.mdx
 /docs/sdk-reference/unreal.mdx

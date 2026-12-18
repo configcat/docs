@@ -509,7 +509,7 @@ Therefore, we can only give you some pointers, but this task will inevitably req
 
 As the first step, we recommend getting familiar with ConfigCat's user management and permission system. You
 can find the basic concepts in the following guides:
-  * [Organization & Roles](../../organization)
+  * [Team Members & Permissions](../../team-members-and-permissions)
   * [Roles & Permissions](../team-management/roles-and-permissions)
 
 As you can see from this, ConfigCat doesn't use the concept of teams and roles of LaunchDarkly. You can't define such
@@ -522,7 +522,7 @@ Permission groups roughly correspond to LaunchDarkly roles, with a few key diffe
 * There are no [built-in roles](https://launchdarkly.com/docs/home/account/built-in-roles) like Reader or Writer. To
   recreate these in ConfigCat, you will need to define the corresponding permission groups in each relevant product.
   However, LaunchDarkly's Admin and Owner roles can't really be represented using permission groups. ConfigCat supports
-  the concept of [Organization Admin role](../../organization/#organization-admin-role) but it's an organization-level
+  the concept of [Organization Admin role](../../team-members-and-permissions/#organization-admin-role) but it's an organization-level
   permission. You can assign this to users on invite or on your organization's "Members & Roles" page as shown in the
   next section.
 * To migrate [custom roles](https://launchdarkly.com/docs/home/account/custom-roles) to ConfigCat, you will need to

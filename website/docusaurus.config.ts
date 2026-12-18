@@ -116,6 +116,10 @@ const config: Config = {
             from: '/advanced/team-management/team-management-basics',
             to: '/team-members-and-permissions',
           },
+          {
+            from: '/organization',
+            to: '/team-members-and-permissions',
+          },
         ],
       },
     ],
