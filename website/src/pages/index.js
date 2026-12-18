@@ -80,8 +80,8 @@ const features = [
     description: <>Grant your team access to ConfigCat.</>,
     links: [
       {
-        url: 'advanced/team-management/team-management-basics',
-        title: 'Team Management Basics',
+        url: 'advanced/team-management/roles-and-permissions',
+        title: 'Roles & Permissions',
       },
       {
         url: 'advanced/team-management/single-sign-on-sso',
