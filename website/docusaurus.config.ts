@@ -112,6 +112,14 @@ const config: Config = {
             from: '/V2/targeting/feature-flag-evaluation',
             to: '/targeting/feature-flag-evaluation',
           },
+          {
+            from: '/advanced/team-management/team-management-basics',
+            to: '/team-members-and-permissions',
+          },
+          {
+            from: '/organization',
+            to: '/team-members-and-permissions',
+          },
         ],
       },
     ],
@@ -230,10 +238,10 @@ const config: Config = {
               routes: [{ route: '/docs/subscription-plan-limits/**' }],
             },
             {
-              id: 'organization',
-              name: 'Organization & Roles',
+              id: 'team-members-and-permissions',
+              name: 'Team Members & Permissions',
               position: 9,
-              routes: [{ route: '/docs/organization/**' }],
+              routes: [{ route: '/docs/team-members-and-permissions/**' }],
             },
             {
               id: 'news',

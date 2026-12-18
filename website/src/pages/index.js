@@ -14,7 +14,7 @@ const features = [
     links: [
       { url: 'getting-started', title: 'Getting Started' },
       { url: 'main-concepts', title: 'Main Concepts' },
-      { url: 'organization', title: 'Organization & Roles' },
+      { url: 'team-members-and-permissions', title: 'Team Members & Permissions' },
       { url: 'targeting/targeting-overview', title: 'Targeting' },
       { url: 'advanced/predefined-variations', title: 'Predefined Variations vs Free‑Form Values' },
       { url: 'change-requests', title: 'Approval Flow & Scheduled Changes' },
@@ -80,8 +80,8 @@ const features = [
     description: <>Grant your team access to ConfigCat.</>,
     links: [
       {
-        url: 'advanced/team-management/team-management-basics',
-        title: 'Team Management Basics',
+        url: 'advanced/team-management/roles-and-permissions',
+        title: 'Roles & Permissions',
       },
       {
         url: 'advanced/team-management/single-sign-on-sso',

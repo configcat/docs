@@ -1,0 +1,458 @@
+---
+id: roles-and-permissions
+title: Roles & Permissions
+description: ConfigCat provides role-based and granular access control. You can control which products and environments each team member can access, and which actions they can perform.
+---
+
+ConfigCat supports *role-based access control (RBAC)* at the organization level and granular access control through product permission groups. Members can hold multiple organization roles but can belong to only one permission group per product. You can control which products and environments your team members can access and what actions they can perform. 
+
+For information on inviting and managing team members, see [**Team Members & Permissions**](/team-members-and-permissions/).
+
+## How permissions work
+
+Permissions in ConfigCat apply at three levels: organization, product, and environment. Within a permission group, you can also configure feature management and change request approval permissions for all environments or individually for each environment.
+
+| Level | Permissions |
+| :---- | :---- |
+| **Organization** | Organization administration and billing through the Organization Admin and Billing Manager roles |
+| **Product** | Access to products and management of product resources through permission groups |
+| **Environment** | Access to feature flag values, targeting rules, and change request approval, configured within a product's permission group |
+
+Organization Admins have full access to all products within their organization. For other members, product access is determined by their assigned permission groups.
+
+
+**Organization**: Whisker Co.
+ 
+| Organization role | Scope |
+|---|---|
+| **Organization Admin** | Organization administration and all products |
+| **Billing Manager** | Billing and subscriptions |
+ 
+**Product**: FurBall Finder | **Permission group**: Developers
+ 
+| Environment | Access |
+|---|---|
+| Development | Read/Write |
+| Staging | Read/Write |
+| Production | Read-only |
+ 
+**Product**: WhiskerShop | **Permission group**: QA Team
+ 
+| Environment | Access |
+|---|---|
+| Development | Read/Write |
+| Staging | Read/Write |
+| Production | None |
+
+## Organization-level permissions
+
+### Organization Admin
+
+Organization Admins have full administrative access to the organization and all its products. 
+
+They can:
+
+- Manage organization members and their product memberships
+- Assign and remove the Organization Admin role
+- Create, edit, and delete products
+- Manage organization preferences and security settings
+- Configure authentication and user provisioning
+- Access and manage resources in all products
+- Modify feature flag values and targeting rules in all environments
+- Approve change requests and bypass approval requirements in all environments
+
+The Organization Admin role does not include billing permissions. Organization Admins cannot manage billing information, change the subscription plan, or assign or remove Billing Managers unless they also hold the Billing Manager role.
+
+For instructions on assigning this role, see [Assign the Organization Admin role](/team-members-and-permissions/#assign-the-organization-admin-role).
+
+### Billing Manager
+
+Billing Managers can: 
+
+- View and update billing information
+- Manage payment methods
+- View and download invoices
+- Manage the organization's subscription
+- Assign and remove the Billing Manager role
+
+**The Billing Manager role does not grant administrative access to the organization or access to its products.**
+
+For instructions on assigning this role, see [Assign the Billing Manager role](/team-members-and-permissions/#assign-the-billing-manager-role).
+
+## Product Permission Groups
+
+A *permission group* is a collection of permissions that you can assign to product members. Each product has its own permission groups. 
+
+You can create different permission groups for developers, QA engineers, product managers, or other team members based on their responsibilities. 
+
+A member can belong to different permission groups in different products, but only to **one permission group per product**. 
+
+Permissions from multiple permission groups cannot be combined within the same product. If a member needs permissions from different groups, create a permission group that includes all the required permissions. 
+
+For example:
+
+| Member | FurBall Finder | WhiskerShop |
+| ----- | ----- | ----- |
+| Tom | Developers | Engineering Team |
+| Felix | QA Engineers  | QA Team |
+| Buttercup | Administrators | Administrators |
+
+:::info
+Membership in a product's Administrators permission group does not automatically grant the Organization Admin role.
+
+Organization Admins have full access to all products within their organization, regardless of permission group assignments.
+:::
+
+### Permission scope
+
+Permission groups apply to an entire product. You cannot restrict access to individual configs or feature flags within the same product. 
+
+If different teams need access to different configs, organize the configs into separate products and configure permission groups for each product.
+
+### Create and manage permission groups
+
+1. Find your product in the left sidebar on the [ConfigCat Dashboard](https://app.configcat.com/).
+2. Click the three-dot menu next to the product's name and select **Permission Groups.**
+
+    <img src="/docs/assets/team-members-and-permissions/permission-groups-menu_192dpi.png" alt="Permission groups menu" width="414" height="628" decoding="async" loading="lazy" />
+
+3. Create a new permission group or edit an existing one.
+4. Click **CREATE PERMISSION GROUP** if you are creating a new group or **SAVE PERMISSION GROUP** if you are editing an existing one.
+
+    <img src="/docs/assets/team-members-and-permissions/permission-groups_192dpi.png" alt="Permission groups" width="1366" height="768" decoding="async" loading="lazy" />
+
+    :::info
+    The number of permission groups you can create per product depends on your [subscription plan](https://configcat.com/docs/subscription-plan-limits/). 
+    :::
+
+### Assign members to permission groups
+
+For instructions on assigning members to permission groups and changing their permissions, see [Team Members and Permissions](/team-members-and-permissions/).
+
+## Permission reference
+
+When creating or editing a permission group, you can configure three categories of permissions:
+
+| Feature Management | Control access to feature flag values and targeting settings |
+| :---- | :---- |
+| **Change request approval** | Control who can approve change requests or bypass approval requirements |
+| **Product permissions** | Control the management of feature flags, segments, configs, environments, team members, and other product resources |
+
+### Feature Management
+
+Feature Management permissions control access to feature flag values and targeting rules. 
+
+With **Read/Write** access, members can: 
+
+- Turn feature flags on and off and update settings values  
+- Add, edit, remove, and reorder [targeting rules](https://configcat.com/docs/targeting/targeting-rule/targeting-rule-overview/)  
+- Add, remove, edit, and reorder [segment conditions](https://configcat.com/docs/targeting/targeting-rule/segment-condition/)  
+- Manage [percentage options](https://configcat.com/docs/targeting/percentage-options/) for percentage-based rollouts  
+- View feature flag history
+
+You can set Feature Management permissions for all environments at once or individually for each environment.
+
+| No | No access to feature flag values, targeting rules, or feature flag history in the environment |
+| :---- | :---- |
+| **Read-only** | View feature flag values, targeting rules, and feature flag history |
+| **Read/write** | View and modify feature flag values and targeting rules, and view feature flag history |
+
+<img src="/docs/assets/team-members-and-permissions/feature-management-permissions_192dpi.png" alt="Feature flag management permissions" width="1160" height="768" decoding="async" loading="lazy" />
+
+:::info
+Creating, renaming, and deleting feature flags requires separate product-level permissions. These actions are not controlled by Feature Management permissions. 
+:::
+
+#### Environment-specific permissions
+
+Select **Environment specific** under **Feature Management** to configure different access levels for individual environments. 
+
+For example, you can grant developers **Read/Write** access to **Development** and **Test** while giving theme **Read-only** access to **Production**. 
+
+<img src="/docs/assets/team-members-and-permissions/feature-management-environment-specific_192dpi.png" alt="Feature management environment specific" width="1157" height="764" decoding="async" loading="lazy" />
+
+#### Permissions for newly created environments
+
+You can also configure the default Feature Management permission for future environments. When a new environment is created, ConfigCat automatically applies the permission.
+
+:::tip
+Set access to None for future environments if you want to grant access to each new environment manually.
+:::
+
+### Change request approval
+
+Change request approval permissions control who can approve change requests and bypass approval requirements. 
+
+To require approval for feature flag changes, enable **Approval Flow** under **[Product Preferences](https://app.configcat.com/product/preferences)**. You can require approval for all environments or for specific environments. 
+
+Approval requirements and approval permissions are configured separately: 
+
+- [Approval Flow](https://configcat.com/docs/change-requests/#how-to-require-approval-for-environments) determines which environments require approval.   
+- Permission groups determine which members can approve change requests or bypass approval requirements. 
+
+| Permission option | Granted access |
+| ----- | ----- |
+| **Cannot approve** | Members cannot approve change requests |
+| **Can approve others** | Members can approve change requests created by other members |
+| **Can bypass approval** | Members can approve change requests and, with **Read/Write** access, publish changes without prior approval |
+| **Environment specific** | Configure approval permissions individually for each environment |
+
+#### Environment-specific approval permissions
+
+You can set the same approval permissions for all environments or select **Environment specific** to configure approval permissions individually. 
+
+For example, if **Production** requires approval, you can grant developers permission to propose changes and restrict approval permissions to release managers.
+
+<img src="/docs/assets/team-members-and-permissions/environment-specific-approval-permissions_192dpi.png" alt="Environment specific approval permissions" width="1162" height="765" decoding="async" loading="lazy" />
+
+You can also set the default approval permission for future environments.
+
+#### Feature Management and approval permissions
+
+Feature Management and change request approval permissions are configured independently within a permission group. Some actions require permissions from both categories. 
+
+The following table shows the permissions required to perform actions in environments that require approval. 
+
+| Action | Required permissions |
+| ----- | ----- |
+| Propose or schedule changes | Read/Write |
+| Approve another member's change request | Can approve others or Can bypass approval |
+| Apply an approved change request | Read/Write |
+| Close another member's change request | Can approve others or Can bypass approval |
+| Publish changes without prior approval | Read/Write and Can bypass approval |
+
+:::info
+The **Can bypass approval** permission does not automatically bypass approval requirements. Members must explicitly choose to bypass approval. 
+:::
+
+For more information about change requests, approval requirements, and scheduled changes, see [Approval Flow & Scheduled Changes](https://configcat.com/docs/change-requests/).
+
+### Product-level permissions
+
+Product-level permissions control which resources and settings members can manage within a product. 
+
+Unlike Feature Management and change request approval permissions, **product-level permissions apply to the entire product and cannot be configured individually for each environment**.
+
+<img src="/docs/assets/team-members-and-permissions/product-level-permissions_192dpi.png" alt="Product level permissions" width="1366" height="768" decoding="async" loading="lazy" />
+
+#### Feature flags
+
+| Permission | Granted access |
+| ----- | ----- |
+| Create and edit feature flags | Create, rename, and reorder feature flags, update their descriptions, and manage [predefined variations](https://configcat.com/docs/advanced/predefined-variations/) |
+| Delete feature flags | Delete feature flags from a product |
+
+:::info
+Creating and deleting feature flags are product-level operations that affect all environments, including environments where members do not have explicit **Read/Write** access. 
+
+When creating a feature flag, members can also set its initial values in environments where they do not have **Read/Write** access. Subsequent changes to these values are subject to their environment-specific Feature Management permissions in each environment.
+:::
+
+#### Segments
+
+| Permission | Granted access |
+| ----- | ----- |
+| View, create, and edit segments | View segment rules and create or edit segments |
+| Delete segments | Delete segments from a product |
+
+:::info
+Editing a segment can affect the evaluation of feature flags that reference it, including in environments where members do not have **Read/Write** access.
+:::
+
+#### Configs
+
+| Permission | Granted access |
+| ----- | ----- |
+| Create and edit configs | Create, edit and reorder configs |
+| Delete configs | Delete configs and the feature flags they contain |
+
+:::note
+Deleting a config removes the feature flags it contains across all environments, regardless of the member's Feature Management permissions.
+:::
+
+#### Environments
+
+| Permission | Granted access |
+| ----- | ----- |
+| Create and edit environments | Create, edit and reorder environments |
+| Delete environments | Delete environments and their associated feature flag values |
+
+:::note
+Members with **Delete environments** permission can delete any environment within the product, regardless of their Feature Management permissions.
+
+For example, you cannot allow a member to delete **Test** while preventing them from deleting **Production** within the same product.
+:::
+
+#### Tags
+
+| Permission | Granted access |
+| ----- | ----- |
+| Manage feature flag tags | Add and remove tags from feature flags |
+| Create and edit tags | View, create, and rename tags, and change their color |
+| Delete tags | Delete tags from a product |
+
+#### Webhooks
+
+| Permission | Granted access |
+| ----- | ----- |
+| Manage webhooks | View, create, update, and delete webhooks |
+
+#### Team members and permission groups
+
+| Permission | Granted access |
+| ----- | ----- |
+| Manage team members | Invite new team members, manage pending invitations and join requests, change members' assigned permission groups, and remove members from the product |
+| Manage permission groups | Create, update, and delete permission groups |
+| Disable two-factor authentication | Disable two-factor authentication for other team members |
+
+:::caution
+Members with the **Manage permission groups** permission can grant themselves additional product-level permissions by editing their assigned permission group. Only grant this permission to members responsible for managing product access.
+:::
+
+#### Export / Import
+
+| Permission | Granted access |
+| ----- | ----- |
+| Export / Import | Export and import configs, environments, and feature flags |
+
+Importing also requires the following permissions:
+
+- Create feature flags
+- Create configs
+- View and create segments
+- Create tags
+- Create environments
+- **Read/Write** access in the affected environments
+
+In environments that require approval, the **Can bypass approval** permission is also required.
+
+#### Product preferences
+
+| Permission | Granted access |
+| ----- | ----- |
+| Manage product preferences | View and change product preferences |
+
+Members with this permission can: 
+
+- Edit the product name and description
+- Configure mandatory notes
+- Configure [Approval Flow](https://configcat.com/docs/change-requests/#how-to-require-approval-for-environments) settings
+- Change the feature flag key generation mode
+- Enable or disable the display of [Variation IDs](https://configcat.com/docs/advanced/variation-id-for-analytics/)
+
+#### Integrations
+
+| Permission | Granted access |
+| ----- | ----- |
+| Manage integrations | Connect and disconnect third-party integrations |
+
+#### SDK Keys and code references
+
+| Permission | Granted access |
+| ----- | ----- |
+| View SDK Keys and code references | View SDK Keys, code examples and [code references](https://configcat.com/docs/advanced/code-references/overview/) |
+| Manage SDK Keys | Add and remove SDK Keys |
+
+#### Audit log
+
+| Permission | Granted access |
+| ----- | ----- |
+| View audit log | View the product-level audit log to see what changes were made and who made them |
+
+:::note 
+This permission only controls access to the Audit Log page. Access to individual feature flag histories is controlled by Feature Management permissions.
+:::
+
+#### Usage & Quota
+
+| Permission | Granted access |
+| ----- | ----- |
+| View usage statistics | View [config JSON download](https://configcat.com/docs/requests/) statistics |
+
+## Permissions and the Public Management API
+
+Permissions also apply when using the [ConfigCat Public Management API](https://api.configcat.com/docs/). 
+
+Public API credentials are associated with a ConfigCat user account. API requests are authorized based on the permissions of the member who owns the credentials. 
+
+For example, if a member has **Read-only** Feature Management access to **Production**, their Public API credentials cannot be used to modify feature flag values in that environment. 
+
+Approval requirements also apply to API requests that modify feature flag values. To bypass approval, the member must have the Can bypass approval permission and explicitly request to bypass approval using the `bypassApproval` parameter. 
+
+## Permissions and automated user provisioning
+
+Organization roles and product permission groups can also be assigned automatically through [Auto-Assign Users](https://configcat.com/docs/advanced/team-management/auto-assign-users/) and [User Provisioning (SCIM)](https://configcat.com/docs/advanced/team-management/scim/scim-overview). 
+
+With SCIM, permissions can be assigned based on a user's identity provider group memberships.
+
+If a user belongs to multiple identity provider groups associated with different permission groups within the same product, ConfigCat assigns the permission group associated with the highest-priority identity provider group. 
+
+Permission groups within the same product are not combined.
+
+## Permissions group examples
+
+The following examples show how you can configure permission groups based on different team responsibilities.
+
+These are example configurations, not predefined ConfigCat permission groups. You can customize them based on your team's requirements.
+
+### Developers
+
+Developers can create feature flags and manage their values in **Development** and **Test** while having Read-only access to existing feature flag values in **Production**.
+
+| Permission | Example configuration |
+| ----- | ----- |
+| Development | Read/Write |
+| Test | Read/Write |
+| Production | Read-only |
+| Future Environments | None |
+| Create and edit feature flags | Enabled |
+| Delete feature flags | Disabled |
+| Change request approval | Cannot approve |
+| Other Product-level permissions | Disabled unless required |
+
+:::info
+Developers can still set initial feature flag values in **Production**n when creating a feature flag, because feature flag creation is a product-level operation.
+:::
+
+### QA Engineers
+
+QA engineers can test features by modifying feature flag values and targeting rules in **Test**, while having read-only access to **Development** and **Production**. 
+
+| Permission | Example configuration |
+| ----- | ----- |
+|  Development | Read-only |
+|  Test | Read/Write |
+|  Production | Read-only |
+|  Future Environments | None |
+| Change request approval | Cannot approve |
+|  Product-level permissions | Disabled unless required |
+
+### Product Managers
+
+Product managers can manage feature releases and targeting rules in **Test** and **Production** without creating or deleting feature flags. 
+
+| Permission | Example configuration |
+| ----- | ----- |
+| Development | Read-only |
+| Test | Read/Write |
+| Production | Read/Write |
+| Future Environments | None |
+| Change request approval | Cannot approve |
+| Product-level permissions | Disabled unless required |
+
+If approval is required in **Production,** changes proposed by product managers must be approved before they can be published.
+
+### Release Managers
+
+Release Managers can review, approve, and publish feature flag changes in **Production**. 
+
+| Permission | Example configuration |
+| ----- | ----- |
+| Development | Read-only |
+| Test | Read/Write |
+| Production | Read/Write |
+| Future Environments | None |
+| Development approval permission | Cannot approve |
+| Production approval permission | Can approve others |
+| Future environment approval permission | Cannot approve |
+| Product-level permissions | Disabled unless required |
