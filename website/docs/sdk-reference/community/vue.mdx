@@ -1,250 +1,355 @@
 ---
 id: vue
-title: ConfigCat SDK for Vue.js
-description: Unofficial Vue SDK for ConfigCat feature flags. Based on ConfigCat's JavaScript SDK.
+title: Vue SDK Reference
+description: ConfigCat Vue SDK Reference. This is a step-by-step guide on how to use feature flags in your Vue applications.
 ---
 
 export const VueSchema = require('@site/src/schema-markup/sdk-reference/community/vue.json');
 
 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(VueSchema) }}></script>
 
+[![Star on GitHub](https://img.shields.io/github/stars/codedbychavez/configcat-vue.svg?style=social)](https://github.com/codedbychavez/configcat-vue/stargazers)
+[![Vue CI](https://github.com/codedbychavez/configcat-vue/actions/workflows/ci.yml/badge.svg)](https://github.com/codedbychavez/configcat-vue/actions/workflows/ci.yml)
+[![NPM version](https://img.shields.io/npm/v/configcat-vue)](https://www.npmjs.com/package/configcat-vue)
+[![License](https://img.shields.io/npm/l/configcat-vue)](https://www.npmjs.com/package/configcat-vue)
+[![JSDELIVR](https://data.jsdelivr.com/v1/package/npm/configcat-vue/badge)](https://www.jsdelivr.com/package/npm/configcat-vue)
+
 :::caution
 This package is maintained by the community, not by ConfigCat. We do not directly control its updates, quality, stability, or security, and cannot provide official support for the package itself.
 :::
 
-<a href="https://github.com/codedbychavez/configcat-vue" target="_blank">ConfigCat SDK for Vue.js on GitHub</a>
+<a href="https://github.com/codedbychavez/configcat-vue" target="_blank">ConfigCat Vue SDK on GitHub</a>
 
 ## Getting Started
 
 ### 1. Install the package
 
-_via [npm](https://www.npmjs.com/package/configcat-vue)_
+Install the [npm package](https://www.npmjs.com/package/configcat-vue):
 
 ```bash
-npm i configcat-vue
+npm install configcat-vue
 ```
 
-### 2. Import and use the `ConfigCatPlugin` with your SDK Key
+### 2. Get your ConfigCat SDK Key
 
-In **main.ts**:
+- If you are logged in, visit [https://app.configcat.com/sdkkey](https://app.configcat.com/sdkkey).
 
-```js
+- Or, in the [ConfigCat Dashboard](https://app.configcat.com), click the **VIEW SDK KEY** button at the top right:
+
+<img src="/docs/assets/vue-sdk/location-of-the-view-sdk-button_192dpi.png" alt="The VIEW SDK KEY button at the top right of the ConfigCat Dashboard" width="1366" height="384" decoding="async" loading="lazy" />
+
+### 3. Import and initialize the ConfigCat plugin
+
+In your `main.ts` file, import and initialize the `ConfigCatPlugin` with your ConfigCat SDK Key:
+
+```ts
+import { createApp } from "vue";
+import App from "./App.vue";
+// Import the ConfigCatPlugin
 import { ConfigCatPlugin } from "configcat-vue";
-```
 
-```js
+const app = createApp(App);
+
+// Initialize the ConfigCat plugin with your SDK Key
 app.use(ConfigCatPlugin, {
-  sdkKey: "YOUR-CONFIGCAT-SDK-KEY-GOES-HERE", // sdkKey is required
+  sdkKey: "YOUR-CONFIGCAT-SDK-KEY",
 });
+
+app.mount("#app");
 ```
 
-### 3. Get your setting value
+By default, the plugin checks for updated values every 60 seconds. To change this, see [Specifying a polling mode](#specifying-a-polling-mode).
 
-This SDK includes a `FeatureWrapper` component. It enables users to control the visibility of specific parts within their Vue.js application (such as components or HTML elements) when the feature flag is enabled.
+:::warning
+Install `ConfigCatPlugin` on your app before you mount it. `FeatureWrapper`, `useFeatureFlag`, and `useConfigCatClient` all depend on the plugin and throw an error if it isn't installed.
+:::
 
-In any `.vue` component file:
+### 4. Get your setting value
+
+**For boolean (on/off) setting values**, use the `FeatureWrapper` component, which accepts the `feature-key` and `user-object` props:
 
 ```html
 <script setup lang="ts">
-
 import { FeatureWrapper } from "configcat-vue";
-
 </script>
-```
 
-Pass the feature flag key as a prop:
-
-```html
 <template>
-  <div class="my-app">
-    <FeatureWrapper featureKey="YOUR-FEATURE-KEY-GOES-HERE">
-      <!-- This is displayed when the feature flag is turned on --> 
-      <TheNewFeature />
-    </FeatureWrapper>
-  </div>
+  <FeatureWrapper feature-key="myFeature">
+    <p>My Feature</p>
+  </FeatureWrapper>
 </template>
 ```
 
-Optionally, the `FeatureWrapper` component also provides `#else` and `#loading` templates. Components or HTML elements can be included within these templates that would display when the feature flag is **turned off** or **loading** respectively.
+You can also use the `#else` and `#loading` slots to control what is shown when the feature flag is disabled or still loading:
 
 ```html
-<FeatureWrapper
-  featureKey="YOUR-FEATURE-KEY-GOES-HERE"
->
-  <TheNewFeature />
+<FeatureWrapper feature-key="myFeature">
+  <template #default>
+    <p>My Feature</p>
+  </template>
   <template #else>
-    <!-- Displayed when the feature flag is turned off -->
-    <div class="feature-not-available-wrapper">
-      <p>Sorry, this feature is not available. Your feature flag is off.</p>
-    </div>
+    <p>Feature is turned off.</p>
   </template>
   <template #loading>
-    <!-- Display while the feature flag is loading -->
-    <div class="loading-wrapper">
-      <p>Loading...</p>
-    </div>
+    <p>Loading...</p>
   </template>
 </FeatureWrapper>
 ```
+
+If you need the boolean value in your code rather than a wrapper component, use the `useFeatureFlag` composable:
+
+```html
+<script setup lang="ts">
+import { useFeatureFlag } from "configcat-vue";
+const { value: isMyFeatureEnabled, loading } = useFeatureFlag("myFeature", false); // boolean
+</script>
+
+<template>
+  <p v-if="loading">Loading...</p>
+  <p v-else>My Feature is {{ isMyFeatureEnabled ? "on" : "off" }}</p>
+</template>
+```
+
+**For text, whole number, and decimal number settings**, also use the `useFeatureFlag` composable. The default value's type determines the result type. Here are some examples:
+
+- Text setting example:
+
+```html
+<script setup lang="ts">
+import { useFeatureFlag } from 'configcat-vue';
+const { value: myTextSettingValue, loading } = useFeatureFlag("myTextSetting", "defaultTextValue"); // string
+</script>
+
+<template>
+  <section class="text-setting-example">
+    <p v-if="loading">Loading...</p>
+    <p v-else>The value of <code>myTextSetting</code> is: {{ myTextSettingValue }}</p>
+  </section>
+</template>
+```
+
+- Whole number setting example:
+
+```html
+<script setup lang="ts">
+import { useFeatureFlag } from 'configcat-vue';
+const { value: myWholeNumberSettingValue, loading } = useFeatureFlag("myWholeNumberSetting", 25); // number
+</script>
+
+<template>
+  <section class="whole-number-setting-example">
+    <p v-if="loading">Loading...</p>
+    <p v-else>The value of <code>myWholeNumberSetting</code> is: {{ myWholeNumberSettingValue }}</p>
+  </section>
+</template>
+```
+
+- Decimal number setting example:
+
+```html
+<script setup lang="ts">
+import { useFeatureFlag } from 'configcat-vue';
+const { value: myDecimalNumberSettingValue, loading } = useFeatureFlag("myDecimalNumberSetting", 12.1); // decimal number
+</script>
+
+<template>
+  <section class="decimal-number-setting-example">
+    <p v-if="loading">Loading...</p>
+    <p v-else>The value of <code>myDecimalNumberSetting</code> is: {{ myDecimalNumberSettingValue }}</p>
+  </section>
+</template>
+```
+
+:::info
+- `value` and `loading` are refs. While the value is loading, `value` holds the default value.
+- `value` updates automatically when the setting changes in ConfigCat.
+:::
 
 ## Advanced Usage
 
 ### Specifying a polling mode
 
-Polling modes are used to control how often ConfigCat's SDK client downloads the values of feature flags from ConfigCat's servers. The default polling mode is `AutoPoll`. Auto polling fetches the latest feature flag values every 60 seconds by default. To change this, specify a polling mode and set the polling interval (in seconds) via the `pollIntervalSeconds` property.
+The polling mode controls how the SDK downloads feature flags and settings from the ConfigCat CDN. Downloaded data is stored in a cache, which the SDK uses to evaluate your feature flags and settings. Set `pollingMode` to one of the following:
 
-Import:
+- `PollingMode.AutoPoll` (default): downloads the latest data automatically, every 60 seconds by default.
+- `PollingMode.LazyLoad`: downloads the latest data during evaluation, only if the cache is empty or expired.
+- `PollingMode.ManualPoll`: downloads data only when you call `forceRefreshAsync()` on the [ConfigCat client](#access-the-configcat-client-directly).
 
-```js
-import { PollingMode } from "configcat-vue";
-```
+To change the auto polling interval, set `pollIntervalSeconds` in `clientOptions`:
 
-Add `pollingMode` to the `ConfigCatPlugin` options and set the polling interval via the `clientOptions` property:
+```ts
+import { ConfigCatPlugin, PollingMode } from "configcat-vue";
 
-```js
 app.use(ConfigCatPlugin, {
-    sdkKey: "YOUR-CONFIGCAT-SDK-KEY-GOES-HERE",
-    pollingMode: PollingMode.AutoPoll, // Optional. Default is AutoPoll
-    clientOptions: {
-        pollIntervalSeconds: 5 // Optional. Specify the polling interval in seconds. The default is 60 seconds.
-    }
+  sdkKey: "YOUR-CONFIGCAT-SDK-KEY",
+  pollingMode: PollingMode.AutoPoll, // Optional, AutoPoll is used by default
+  clientOptions: {
+    pollIntervalSeconds: 120, // Optional, 60 is used by default
+  },
 });
 ```
 
-`pollingMode` can be set to: `PollingMode.AutoPoll`, `PollingMode.ManualPoll` and `PollingMode.LazyLoad`.
-
-> See documentation [here](../../advanced/caching.mdx).
+For the options available in each mode, see [polling modes in the JavaScript SDK reference](../js/browser.mdx#polling-modes). To learn how polling and caching work, see [Polling Modes & Caching](../../advanced/caching.mdx).
 
 ### Using the plugin with a logger
 
-You may want to log the actions of the underlying ConfigCat SDK client. To do this, specify a logger in `clientOptions`:
+To log the actions of the underlying ConfigCat client, create a logger with the log level you want and pass it in `clientOptions`:
 
-> See documentation [here](../js/browser.mdx#logging).
+```ts
+import { ConfigCatPlugin, createConsoleLogger, LogLevel } from "configcat-vue";
 
-Add `createConsoleLogger` and `LogLevel` to your import:
-
-```js
-import { createConsoleLogger, LogLevel } from "configcat-vue"; 
-```
-
-Create the logger with a specified log level:
-
-> See documentation [here](../js/browser.mdx#setting-log-levels).
-
-Use the logger in `clientOptions`:
-
-```js
 app.use(ConfigCatPlugin, {
-  sdkKey: "YOUR-CONFIGCAT-SDK-KEY-GOES-HERE", // sdkKey is required
-  clientOptions: { // clientOptions is optional
-    // ...
+  sdkKey: "YOUR-CONFIGCAT-SDK-KEY",
+  clientOptions: {
     logger: createConsoleLogger(LogLevel.Info),
-  }
+  },
 });
 ```
+
+For more details, including custom loggers, see [logging in the JavaScript SDK reference](../js/browser.mdx#logging).
 
 #### Available log levels
 
 | Level | Description                                             |
 | ----- | ------------------------------------------------------- |
 | Off   | Nothing gets logged.                                    |
-| Error | Only error level events are logged.                     |
+| Error | Only error-level events are logged.                     |
 | Warn  | Default. Errors and warnings are logged.                |
 | Info  | Errors, warnings and feature flag evaluations are logged. |
 | Debug | All of the above plus debug info is logged.             |
 
 ### Specifying a User Object
 
-The [User Object](../../targeting/user-object.mdx) stores attributes of a user in your application. It works hand in hand with ConfigCat's [Targeting](../../targeting/targeting-overview.mdx) rules for targeting specific users with feature flags. A User Object can be passed as a prop to the `FeatureWrapper` component.
+To evaluate the flag for a specific user for [targeting](../../targeting/targeting-overview.mdx), pass a [User Object](../../targeting/user-object.mdx):
 
-> See documentation [here](../../targeting/user-object.mdx).
-
-Define the User Object:
+#### Using the `FeatureWrapper` component:
 
 ```html
 <script setup lang="ts">
-import { ref } from 'vue';
-import { User } from 'configcat-vue';
+import { FeatureWrapper, User } from "configcat-vue";
 
-// Define the User Object
-const user = { identifier: 'john@example.com' };
-const userObject = ref<User>(user);
-
+const user = new User("user-123");
 </script>
-```
 
-Pass it to the `FeatureWrapper` component:
-
-```html
 <template>
-  <div class="my-app">
-    <FeatureWrapper featureKey="YOUR-FEATURE-KEY-GOES-HERE" :userObject="userObject">
-      <TheNewFeature />
-    </FeatureWrapper>
-  </div>
+  <FeatureWrapper feature-key="myFeature" :user-object="user">
+    <p>My Feature</p>
+  </FeatureWrapper>
 </template>
 ```
 
-### Listening to flag changes emitted from the FeatureWrapper component
-
-When a feature flag is toggled ON or OFF in the [ConfigCat Dashboard](https://app.configcat.com), the `FeatureWrapper` component emits the updated feature flag value. How quickly the updated value is emitted depends on the polling interval set in the `clientOptions` property of the `ConfigCatPlugin`.
-
-Listen and handle changes using `@flag-value-changed`:
-
-```html
-<template>
-  <div class="my-app">
-    <FeatureWrapper featureKey="YOUR-FEATURE-KEY-GOES-HERE" @flag-value-changed="handleFlagValueChange">
-      <TheNewFeature />
-    </FeatureWrapper>
-  </div>
-</template>
-```
+#### Using the `useFeatureFlag` composable:
 
 ```html
 <script setup lang="ts">
-// Handle to the flag value changes
-const handleFlagValueChange = (flagValue: boolean) => {
-  console.log('Flag value changed to: ', flagValue);
+import { ref } from "vue";
+import { useFeatureFlag, User } from "configcat-vue";
+
+const user = ref(new User("user-123"));
+const { value: discount } = useFeatureFlag("discountPercent", 0, user);
+
+function onLogin(userId: string) {
+  user.value = new User(userId); // discount updates for the new user
 }
 </script>
+
+<template>
+  <p>Your discount: {{ discount }}%</p>
+</template>
 ```
 
-### Using the underlying ConfigCat client
+### Listening to feature flag changes
 
-This plugin exposes (provides) the underlying ConfigCat client. By injecting the provided client instance, you can use all the features it offers.
+The `FeatureWrapper` component updates automatically when the flag's value changes.
 
-> See documentation [here](../js/browser.mdx).
-
-One of the ways it can be used is by subscribing to events emitted by the ConfigCat client.
-
-Inject the ConfigCat client into your component:
+If you also need to run code when that happens (for example, logging), listen for the `flag-value-changed` event:
 
 ```html
 <script setup lang="ts">
-import { inject, onBeforeMount } from 'vue';
 import { FeatureWrapper } from "configcat-vue";
 
-// Import the ConfigCat client interface
-import type { IConfigCatClient } from 'configcat-vue';
+function onFlagValueChanged(isEnabled: boolean) {
+  console.log("myFeature is now", isEnabled ? "on": "off");
+}
+</script>
 
-// Inject the ConfigCat client
-const configCatClient = inject<IConfigCatClient>('configCatClient');
+<template>
+  <FeatureWrapper feature-key="myFeature" @flag-value-changed="onFlagValueChanged">
+    <p>My Feature</p>
+  </FeatureWrapper>
+</template>
+```
 
-onBeforeMount(() => {
-  // Subscribe to the events using the .on method of the ConfigCat SDK client
-  configCatClient?.on('flagEvaluated', () => {
-    console.log('Flag evaluated');
-  });
+:::info
+This event can also fire when the flag's first value arrives, as the component goes from loading to on or off. It doesn't fire if an up-to-date value is already cached when the component is first rendered.
+:::
+
+### Access the ConfigCat client directly
+
+To use the ConfigCat client directly (for example, to refresh the config), use the `useConfigCatClient` composable:
+
+```html
+<script setup lang="ts">
+import { useConfigCatClient } from "configcat-vue";
+
+const configCatClient = useConfigCatClient();
+
+async function refreshConfig() {
+  await configCatClient.forceRefreshAsync();
+}
+</script>
+
+<template>
+  <button @click="refreshConfig">Refresh config</button>
+</template>
+```
+
+You can also use the client to subscribe to its events. For example, `configChanged` is emitted each time the SDK gets a new version of your config:
+
+```html
+<script setup lang="ts">
+import { onUnmounted } from "vue";
+import { useConfigCatClient } from "configcat-vue";
+
+const configCatClient = useConfigCatClient();
+
+function onConfigChanged() {
+  console.log("The config has changed");
+}
+
+configCatClient.on("configChanged", onConfigChanged);
+
+// Unsubscribe when the component is removed
+onUnmounted(() => {
+  configCatClient.off("configChanged", onConfigChanged);
 });
 </script>
 ```
 
-## Sample Application
+For the full list of events, see [hooks in the JavaScript SDK reference](../js/browser.mdx#hooks).
 
-- <a href="https://github.com/codedbychavez/configcat-vue-sample" target="_blank">Sample Vue.js App</a>
+## Sample/demo app
 
-## Look under the hood
+- [Vue sample](https://github.com/codedbychavez/configcat-vue/tree/main/samples/vue-sample)
 
-- <a href="https://github.com/codedbychavez/configcat-vue" target="_blank">ConfigCat Vue.js SDK on GitHub</a>
-- <a href="https://www.npmjs.com/package/configcat-vue" target="_blank">ConfigCat Vue.js SDK on NPM</a>
+## Sensitive information handling
+
+Frontend/mobile SDKs run in your users' browsers/devices. They download a [config JSON](../../requests.mdx) file from ConfigCat's CDN servers. Since the SDK Key is included in the URL path of this file, your users can access both the SDK Key and the contents of the config JSON (including feature flag keys, feature flag values, targeting rules, percentage options, etc.).
+
+However, the SDK Key provides read-only access: it only allows you to download your config JSON file, but it cannot be used to modify the corresponding config in your ConfigCat account.
+
+If you want to prevent your users from accessing your SDK Key and the contents of your config JSON file, ConfigCat recommends using the SDK in your backend services only. You can then provide a secure API endpoint for your frontend/mobile applications to evaluate feature flags and settings for your users.
+
+Also, ConfigCat suggests using [confidential text comparators](../../targeting/targeting-rule/user-condition.mdx#confidential-text-comparators) in the targeting rules for feature flags and settings used in frontend/mobile SDKs.
+
+## Contributing
+
+Want to help improve this project?
+
+Whether you're good at coding, writing documentation, testing, or bug reporting, feel free to contribute. [Open an issue](https://github.com/codedbychavez/configcat-vue/issues) to report a bug or suggest an idea, or open a pull request.
+
+## Useful resources
+
+- [How to Use Feature Flags in Vue.js](https://configcat.com/blog/how-to-use-feature-flags-in-vuejs/).
+- [configcat-vue NPM package](https://www.npmjs.com/package/configcat-vue)
+- [configcat-vue GitHub repository](https://github.com/codedbychavez/configcat-vue)

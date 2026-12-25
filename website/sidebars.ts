@@ -372,7 +372,7 @@ const sdks: SidebarConfig = [
       {
         type: 'doc',
         id: 'sdk-reference/community/vue',
-        label: 'JavaScript (Vue.js)',
+        label: 'Vue',
       },
     ],
   },
