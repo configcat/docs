@@ -134,7 +134,7 @@ const features = [
           { url: 'sdk-reference/js/deno', title: 'Deno' },
           { url: 'sdk-reference/js/node', title: 'Node.js' },
           { url: 'sdk-reference/react', title: 'React' },
-          { url: 'sdk-reference/community/vue', title: 'Vue.js' },
+          { url: 'sdk-reference/community/vue', title: 'Vue' },
         ],
       },
       { url: 'sdk-reference/kotlin', title: 'Kotlin Multiplatform' },

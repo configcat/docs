@@ -1,8 +1,8 @@
 {
   "@context": "https://schema.org/",
   "@type": "HowTo",
-  "name": "How to use feature flags in Vue.js?",
-  "description": "How to use feature flags in Vue.js using ConfigCat Feature Flags.",
+  "name": "How to use feature flags in Vue?",
+  "description": "How to use feature flags in Vue using ConfigCat Feature Flags.",
   "image": "https://configcat.com/images/shared/home.png",
   "totalTime": "PT10M",
   "estimatedCost": {
@@ -37,17 +37,24 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Import and use the plugin",
+      "text": "Get your ConfigCat SDK Key",
       "image": "https://configcat.com/images/shared/home.png",
-      "name": "Import and use",
-      "url": "https://configcat.com/docs/sdk-reference/community/vue/#2-import-and-use-the-configcatplugin-with-your-sdk-key"
+      "name": "SDK Key",
+      "url": "https://configcat.com/docs/sdk-reference/community/vue/#2-get-your-configcat-sdk-key"
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Import and initialize the plugin",
+      "image": "https://configcat.com/images/shared/home.png",
+      "name": "Import and initialize",
+      "url": "https://configcat.com/docs/sdk-reference/community/vue/#3-import-and-initialize-the-configcat-plugin"
     },
     {
       "@type": "HowToStep",
       "text": "Get your setting value",
       "image": "https://configcat.com/images/shared/home.png",
       "name": "Evaluation",
-      "url": "https://configcat.com/docs/sdk-reference/community/vue/#3-get-your-setting-value"
+      "url": "https://configcat.com/docs/sdk-reference/community/vue/#4-get-your-setting-value"
     }
   ]
 }
